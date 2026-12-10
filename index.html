@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BandarGame — Play the crowd. Beat the closing bell.</title>
+<meta name="description" content="A confidential market-manipulation game on Zama FHEVM. Your book is encrypted, the tape is sealed, the crowd reacts to a position it cannot see. Live on Ethereum Sepolia.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c8f169'/%3E%3Ctext x='32' y='44' font-family='Arial Black,Arial' font-size='34' font-weight='900' text-anchor='middle' fill='%230a120c'%3EB.%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070d09; --bg2:#0a120c; --surface:#0e1a11; --surface2:#122216;
+  --line:#1e3524; --line2:#2a4a32;
+  --text:#eef6ea; --muted:#9db8a2; --faint:#6d8a73;
+  --lime:#c8f169; --lime2:#9fe870; --red:#ff7a6b; --amber:#ffc46b;
+  --radius:20px; --max:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+::selection{background:var(--lime);color:#0a120c}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+h1,h2,h3,.display{font-family:Archivo,sans-serif;line-height:1.04;letter-spacing:-.01em}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--lime);border:1px solid var(--line2);border-radius:999px;padding:6px 14px;background:rgba(200,241,105,.06)}
+.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 10px var(--lime)}
+section{padding:96px 0;position:relative}
+.sec-head{max-width:760px;margin-bottom:48px}
+.sec-head h2{font-size:clamp(32px,4.6vw,52px);font-weight:900;margin:18px 0 14px}
+.sec-head p{color:var(--muted);font-size:17px}
+.accent{color:var(--lime)}
+/* nav */
+nav{position:fixed;inset:0 0 auto 0;z-index:50;backdrop-filter:blur(14px);background:rgba(7,13,9,.78);border-bottom:1px solid var(--line)}
+.nav-in{max-width:var(--max);margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:28px}
+.logo{display:flex;align-items:center;gap:12px;font-family:Archivo,sans-serif;font-weight:900;font-size:20px}
+.logo .mark{width:38px;height:38px;border-radius:10px;background:var(--lime);color:#0a120c;display:grid;place-items:center;font-size:19px}
+.logo small{display:block;font-family:"JetBrains Mono",monospace;font-weight:400;font-size:9.5px;letter-spacing:.22em;color:var(--faint)}
+.nav-links{margin-left:auto;display:flex;gap:26px;font-size:14.5px;font-weight:600;color:var(--muted)}
+.nav-links a:hover{color:var(--lime)}
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--lime);color:#0a120c;font-weight:800;font-family:Archivo,sans-serif;border-radius:999px;padding:13px 26px;font-size:15.5px;transition:transform .15s,box-shadow .15s;box-shadow:0 0 0 rgba(200,241,105,0)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 34px rgba(200,241,105,.28)}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line2)}
+.btn.ghost:hover{border-color:var(--lime);color:var(--lime);box-shadow:none}
+.btn.small{padding:10px 20px;font-size:14px}
+/* hero */
+.hero{padding:168px 0 84px;background:
+  radial-gradient(900px 480px at 82% -10%,rgba(200,241,105,.13),transparent 60%),
+  radial-gradient(700px 420px at 8% 0%,rgba(64,145,84,.16),transparent 60%),var(--bg)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(46px,6.4vw,82px);font-weight:900;margin:22px 0 20px}
+.hero h1 .l2{color:var(--lime)}
+.hero .sub{font-size:18.5px;color:var(--muted);max-width:560px}
+.hero .sub b{color:var(--text)}
+.hero-cta{display:flex;gap:14px;margin:32px 0 26px;flex-wrap:wrap}
+.hero-facts{display:flex;gap:10px;flex-wrap:wrap}
+.chip{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:6px 13px;background:var(--surface)}
+.chip b{color:var(--lime);font-weight:600}
+/* chart card */
+.chart-card{background:linear-gradient(160deg,var(--surface2),var(--surface));border:1px solid var(--line2);border-radius:26px;padding:22px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.chart-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.chart-top .pair{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.14em;color:var(--faint)}
+.chart-price{font-family:Archivo,sans-serif;font-weight:900;font-size:40px;line-height:1}
+.chart-delta{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--lime2)}
+.live-pill{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.12em;color:#0a120c;background:var(--lime);border-radius:999px;padding:5px 11px;font-weight:600;white-space:nowrap}
+#heroChart{width:100%;height:230px;display:block;margin-top:10px}
+.chart-foot{display:flex;justify-content:space-between;font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--faint);border-top:1px dashed var(--line);padding-top:12px;margin-top:6px}
+.chart-foot .sealed{color:var(--amber)}
+/* ticker */
+.ticker{border-block:1px solid var(--line);background:var(--bg2);overflow:hidden;padding:13px 0}
+.ticker-track{display:flex;gap:52px;white-space:nowrap;font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--muted);animation:tick 30s linear infinite;width:max-content}
+.ticker-track b{color:var(--lime);font-weight:600}
+@keyframes tick{to{transform:translateX(-50%)}}
+/* cards */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:linear-gradient(165deg,var(--surface2),var(--surface));border:1px solid var(--line);border-radius:var(--radius);padding:30px;transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--line2);transform:translateY(-3px)}
+.card h3{font-size:21px;font-weight:800;margin:14px 0 10px}
+.card p{color:var(--muted);font-size:15.5px}
+.icon{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;background:rgba(200,241,105,.1);border:1px solid var(--line2)}
+.icon svg{width:26px;height:26px;stroke:var(--lime);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:22px;align-items:stretch}
+.vs-mid{display:grid;place-items:center;font-family:Archivo,sans-serif;font-weight:900;color:var(--faint);font-size:15px}
+.vs .card.bad{border-color:#3d2620}
+.vs .card.bad .icon{background:rgba(255,122,107,.08);border-color:#4a2c24}
+.vs .card.bad .icon svg{stroke:var(--red)}
+ul.tick{list-style:none;margin-top:14px;display:grid;gap:9px;color:var(--muted);font-size:15px}
+ul.tick li{padding-left:26px;position:relative}
+ul.tick li::before{content:"";position:absolute;left:0;top:8px;width:14px;height:8px;border-left:2.5px solid var(--lime);border-bottom:2.5px solid var(--lime);transform:rotate(-45deg)}
+ul.cross li::before{content:"✕";border:none;transform:none;color:var(--red);top:0;font-size:13px;font-weight:700}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;counter-reset:step}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px 24px;position:relative}
+.step .num{font-family:Archivo,sans-serif;font-weight:900;font-size:44px;color:transparent;-webkit-text-stroke:1.5px var(--lime);line-height:1}
+.step h3{font-size:18.5px;font-weight:800;margin:14px 0 8px}
+.step p{color:var(--muted);font-size:14.5px}
+/* tools */
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tool{background:linear-gradient(165deg,var(--surface2),var(--surface));border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:8px;transition:border-color .2s,transform .2s}
+.tool:hover{border-color:var(--lime);transform:translateY(-3px)}
+.tool .t-head{display:flex;justify-content:space-between;align-items:center}
+.tool .t-ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center}
+.tool .t-ico svg{width:24px;height:24px;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.fee{font-family:"JetBrains Mono",monospace;font-size:11.5px;color:#0a120c;background:var(--lime);font-weight:600;border-radius:999px;padding:4px 11px}
+.tool h3{font-size:18px;font-weight:800}
+.tool p{color:var(--muted);font-size:14.5px;flex:1}
+.tool .heat{font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--faint)}
+.tool .heat b{color:var(--amber);font-weight:600}
+/* quadrant */
+.quad-wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
+.quad{position:relative;aspect-ratio:1/.82;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.quad::before,.quad::after{content:"";position:absolute;background:var(--line)}
+.quad::before{left:50%;top:0;bottom:0;width:1px}
+.quad::after{top:50%;left:0;right:0;height:1px}
+.quad .q-label{position:absolute;font-family:"JetBrains Mono",monospace;font-size:10.5px;letter-spacing:.1em;color:var(--faint);text-transform:uppercase}
+.dot{position:absolute;transform:translate(-50%,-50%);text-align:center}
+.dot i{display:block;width:13px;height:13px;border-radius:50%;background:var(--muted);margin:0 auto 5px;border:2px solid var(--bg)}
+.dot span{font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap}
+.dot.us i{width:19px;height:19px;background:var(--lime);box-shadow:0 0 22px rgba(200,241,105,.75)}
+.dot.us span{color:var(--lime);font-family:Archivo,sans-serif;font-weight:800;font-size:14px}
+/* live / stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:22px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px}
+.stat .v{font-family:Archivo,sans-serif;font-weight:900;font-size:34px;color:var(--lime)}
+.stat .k{color:var(--muted);font-size:13.5px;margin-top:4px}
+.addr{font-family:"JetBrains Mono",monospace;font-size:13px;word-break:break-all;color:var(--muted)}
+.addr a{color:var(--lime2);border-bottom:1px dashed var(--line2)}
+/* table */
+table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{padding:16px 20px;text-align:left;font-size:15px;border-bottom:1px solid var(--line)}
+th{font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);background:var(--bg2)}
+td{color:var(--muted)} td:first-child{color:var(--text);font-weight:600}
+tr:last-child td{border-bottom:none}
+.pill{display:inline-block;font-family:"JetBrains Mono",monospace;font-size:11px;border-radius:999px;padding:3px 10px;border:1px solid var(--line2);color:var(--lime)}
+.pill.warn{color:var(--amber);border-color:#4a3a1e}
+/* faq */
+details{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin-bottom:12px}
+summary{cursor:pointer;font-family:Archivo,sans-serif;font-weight:700;font-size:16.5px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:"+";color:var(--lime);font-size:22px;line-height:1}
+details[open ] summary::after{content:"–"}
+details p{color:var(--muted);margin-top:12px;font-size:15px}
+/* cta + footer */
+.cta{background:radial-gradient(700px 340px at 50% 0%,rgba(200,241,105,.16),transparent 65%),var(--surface);border:1px solid var(--line2);border-radius:28px;padding:64px 40px;text-align:center}
+.cta h2{font-size:clamp(30px,4.4vw,50px);font-weight:900;margin-bottom:14px}
+.cta p{color:var(--muted);max-width:620px;margin:0 auto 30px}
+footer{border-top:1px solid var(--line);padding:52px 0 40px;background:var(--bg2)}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:36px}
+footer h4{font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin-bottom:16px}
+footer ul{list-style:none;display:grid;gap:10px;color:var(--muted);font-size:14.5px}
+footer a:hover{color:var(--lime)}
+.foot-note{margin-top:40px;padding-top:22px;border-top:1px solid var(--line);color:var(--faint);font-size:13px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:960px){
+  .hero-grid,.grid2,.quad-wrap{grid-template-columns:1fr}
+  .grid3,.tools{grid-template-columns:1fr 1fr}
+  .steps,.stats{grid-template-columns:1fr 1fr}
+  .vs{grid-template-columns:1fr}.vs-mid{padding:2px}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .nav-links{display:none}
+  section{padding:68px 0}
+}
+@media(max-width:560px){.grid3,.tools,.steps,.stats{grid-template-columns:1fr}.hero{padding-top:128px}#scoringCard{grid-template-columns:1fr!important}}
+</style>
+</head>
+<body>
+
+<nav><div class="nav-in">
+  <a class="logo" href="#top"><span class="mark">B.</span><span>BandarGame<small>SEALED MARKET · FHEVM</small></span></a>
+  <div class="nav-links">
+    <a href="#problem">Problem</a><a href="#solution">Solution</a><a href="#how">How it plays</a>
+    <a href="#position">Position</a><a href="#live">Live now</a><a href="#risks">Honest limits</a>
+  </div>
+  <a class="btn small" href="https://arrijalu.github.io/bandar-demo-gpt/" target="_blank" rel="noopener">Play the demo →</a>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap"><div class="hero-grid">
+  <div>
+    <span class="eyebrow">Zama Season 5 · Confidential Gaming</span>
+    <h1>Play the crowd.<br><span class="l2">Beat the closing bell.</span></h1>
+    <p class="sub">You are the <b>bandar</b> — the operator behind a thin fictional stock. Build a position nobody can see, pay for attention, work the queue, and get out before the tape turns. Your inventory, cash and heat are <b>FHE-encrypted on Ethereum Sepolia</b>; the crowd reacts to a book it cannot read.</p>
+    <div class="hero-cta">
+      <a class="btn" href="https://arrijalu.github.io/bandar-demo-gpt/" target="_blank" rel="noopener">Enter the room →</a>
+      <a class="btn ghost" href="#how">How it plays</a>
+    </div>
+    <div class="hero-facts">
+      <span class="chip"><b>12</b> rounds · 13 sealed closes</span>
+      <span class="chip"><b>60</b> actions / round</span>
+      <span class="chip">Start <b>200,000</b> · final balance rules</span>
+      <span class="chip">Ethereum <b>Sepolia</b> · Zama FHEVM</span>
+    </div>
+  </div>
+  <div class="chart-card" aria-hidden="true">
+    <div class="chart-top">
+      <div>
+        <div class="pair">KDOK / FICTIONAL · LIVE FLOW</div>
+        <div class="chart-price" id="heroPrice">100.0</div>
+        <div class="chart-delta" id="heroDelta">▲ 0.0% vs last close</div>
+      </div>
+      <span class="live-pill">● CLOSE SEALED</span>
+    </div>
+    <canvas id="heroChart"></canvas>
+    <div class="chart-foot"><span>ANCHOR = LAST REVEALED CLOSE</span><span class="sealed">YOUR BOOK: ENCRYPTED 🔒</span></div>
+  </div>
+</div></div></header>
+
+<div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
+
+<section id="problem"><div class="wrap">
+  <div class="sec-head reveal">
+    <span class="eyebrow">The problem</span>
+    <h2>In real markets, the bandar's book is invisible. <span class="accent">On-chain, everything is public.</span></h2>
+    <p>Every thin stock has an operator. Retail sees the queue, the prints, the noise — never the inventory behind it. That hidden book <i>is</i> the game. Put it on a public blockchain and the game dies: anyone can read the operator's position and front-run every move. Keep it off-chain and you are trusting a server with the secret.</p>
+  </div>
+  <div class="vs">
+    <div class="card bad reveal">
+      <div class="icon"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></div>
+      <h3>Public chain, public book</h3>
+      <p>The default on-chain market game. Positions, orders and scores sit in the open transcript.</p>
+      <ul class="tick cross">
+        <li>Your inventory is readable before you can sell it</li>
+        <li>Bots front-run the operator instead of playing the crowd</li>
+        <li>Manipulation tools fingerprint themselves in calldata</li>
+        <li>“Hidden” state means a trusted server — not a proof</li>
+      </ul>
+    </div>
+    <div class="vs-mid">VS</div>
+    <div class="card reveal">
+      <div class="icon"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15" r="1.6"/></svg></div>
+      <h3>Encrypted book, public rules</h3>
+      <p>BandarGame runs the whole ledger under fully homomorphic encryption. The contract computes on ciphertext; nobody — not rivals, not spectators, not us — reads your position during play.</p>
+      <ul class="tick">
+        <li>Inventory, cash, fills and heat stay encrypted</li>
+        <li>The crowd reacts to your encrypted share of the float</li>
+        <li>Every tool travels in the same uniform envelope</li>
+        <li>The tape opens at the mirror — with proofs, not promises</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section id="solution" style="background:var(--bg2);border-block:1px solid var(--line)"><div class="wrap">
+  <div class="sec-head reveal">
+    <span class="eyebrow">The solution</span>
+    <h2>FHE makes the book private again. <span class="accent">Confidentiality is the mechanic.</span></h2>
+    <p>This is not a normal game with encryption sprinkled on top. Remove the encryption and the game cannot exist — the crowd's behaviour is computed from a position that is never opened.</p>
+  </div>
+  <div class="grid3">
+    <div class="card reveal">
+      <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><rect x="7" y="7" width="10" height="10" rx="2"/><circle cx="12" cy="12" r="1.6"/></svg></div>
+      <h3>The crowd reads ciphertext</h3>
+      <p>Heat and suspicion are computed from your share of the 10,000-unit float via encrypted comparison and <span class="addr">FHE.select</span> — the contract branches on values it cannot see, and neither can anyone else.</p>
+    </div>
+    <div class="card reveal">
+      <div class="icon"><svg viewBox="0 0 24 24"><circle cx="8" cy="12" r="4.5"/><circle cx="16" cy="12" r="4.5"/><path d="M8 7.5v9M16 7.5v9"/></svg></div>
+      <h3>A sealed tape of 13 closes</h3>
+      <p>One thin small-cap's real closing path, committed before the season opens — ticker, dates and future closes hidden. Each round reveals one close <i>after</i> choices lock. You manipulate the crowd; you never control the tape.</p>
+    </div>
+    <div class="card reveal">
+      <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 20V9M10 20V4M16 20v-8M22 20H2"/></svg></div>
+      <h3>The mirror settles it</h3>
+      <p>After round 12 the season freezes and opens: standings are re-derived by full on-chain replay of your verified rounds, the tape's provenance is disclosed, and every number can be checked against the commitment published at the start.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <div class="sec-head reveal">
+    <span class="eyebrow">How it plays</span>
+    <h2>Twelve rounds. One queue. <span class="accent">Your exit is the skill.</span></h2>
+    <p>Start with 200,000 in fictional cash and no shares. Normal rounds run about 60 seconds; rounds 4 and 9 are long rounds at 300 seconds. Buy, sell and fire tools repeatedly — up to 60 actions a round — then the bell locks the room and the next close drops.</p>
+  </div>
+  <div class="steps">
+    <div class="step reveal"><div class="num">01</div><h3>Build quietly</h3><p>Accumulate inventory against a retail pool that sells into strength. Your fills, cash and position are encrypted — the queue only feels pressure, never sees the book.</p></div>
+    <div class="step reveal"><div class="num">02</div><h3>Make noise</h3><p>Rent attention with manipulation tools. Every push costs cash and raises heat; the crowd's capacity and suspicion respond to your encrypted footprint.</p></div>
+    <div class="step reveal"><div class="num">03</div><h3>Sell into your own story</h3><p>Release into the interest you created — but buyer capacity is finite, fatigue is real, and a premium quote on unsold inventory is not money.</p></div>
+    <div class="step reveal"><div class="num">04</div><h3>Beat the bell</h3><p>After round 12, final balance rules: cash plus leftover inventory at a 40% haircut. Profit earns points and climbs the ladder; finish below 200,000 and you drop.</p></div>
+  </div>
+
+  <div style="height:56px"></div>
+  <div class="sec-head reveal" style="margin-bottom:32px">
+    <span class="eyebrow">The toolkit</span>
+    <h2 style="font-size:clamp(26px,3.6vw,40px)">Five ways to move a crowd that can't see you</h2>
+    <p>One parameterised path, one uniform envelope — a KOL rental and a quiet research desk look identical in the public transcript. Fees below are in-game cash.</p>
+  </div>
+  <div class="tools">
+    <div class="tool reveal">
+      <div class="t-head"><span class="t-ico" style="background:rgba(200,241,105,.12)"><svg viewBox="0 0 24 24" style="stroke:#c8f169"><path d="M3 11v3l4 1 2 5h2l-1.8-5.2L21 18V5L7 9.5 3 11Z"/><path d="M21 9a4 4 0 0 1 0 5"/></svg></span><span class="fee">Fee 800</span></div>
+      <h3>KOL Rental</h3><p>Rent a voice. A named personality points at your stock and the queue looks up — strong first bump, weaker every time you reuse the same face.</p>
+      <div class="heat">HEAT <b>moderate</b> · leaves a sponsorship trail</div>
+    </div>
+    <div class="tool reveal">
+      <div class="t-head"><span class="t-ico" style="background:rgba(255,196,107,.12)"><svg viewBox="0 0 24 24" style="stroke:#ffc46b"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6L12 16.7 6.6 19.6l1.1-6L3.2 9.4l6.1-.8L12 3Z"/></svg></span><span class="fee">Fee 1,200</span></div>
+      <h3>Promo Blast</h3><p>Paid reach. A labelled placement on the market screen — broad, blunt, and gone by next round. The queue has seen this ad before.</p>
+      <div class="heat">HEAT <b>low</b> · fatigue builds with repetition</div>
+    </div>
+    <div class="tool reveal">
+      <div class="t-head"><span class="t-ico" style="background:rgba(255,122,107,.12)"><svg viewBox="0 0 24 24" style="stroke:#ff7a6b"><circle cx="7" cy="9" r="3"/><circle cx="17" cy="9" r="3"/><path d="M2.5 20c.6-3 2.4-4.5 4.5-4.5S11 17 11.5 20M12.5 20c.6-3 2.4-4.5 4.5-4.5s3.9 1.5 4.5 4.5"/></svg></span><span class="fee">Fee 600</span></div>
+      <h3>Buzzer Army</h3><p>Loud crowd. Coordinated accounts flood the room — the strongest immediate attention, the fastest fade, and a coordination signal if you lean on it.</p>
+      <div class="heat">HEAT <b>highest</b> · copies count as one signal</div>
+    </div>
+    <div class="tool reveal">
+      <div class="t-head"><span class="t-ico" style="background:rgba(160,200,255,.12)"><svg viewBox="0 0 24 24" style="stroke:#a0c8ff"><path d="M4 5h16v11H9l-5 4V5Z"/><path d="M8 9h8M8 12.5h5"/></svg></span><span class="fee">Fee 1,000</span></div>
+      <h3>Rumor Wire</h3><p>Plant a story. An insider-flavoured whisper with a delayed onset and committed buyer capacity — and a collapse risk you can read in the momentum.</p>
+      <div class="heat">HEAT <b>delayed</b> · two rounds of committed demand</div>
+    </div>
+    <div class="tool reveal">
+      <div class="t-head"><span class="t-ico" style="background:rgba(190,160,255,.12)"><svg viewBox="0 0 24 24" style="stroke:#bea0ff"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M8 10.5h5M10.5 8v5"/></svg></span><span class="fee">Fee 900</span></div>
+      <h3>Research Desk</h3><p>Real signal. Paid coverage that compounds quietly — low heat, slow build, and a permanent paper trail with your name near it.</p>
+      <div class="heat">HEAT <b>low</b> · compounding, never fully deniable</div>
+    </div>
+    <div class="tool reveal">
+      <div class="t-head"><span class="t-ico" style="background:rgba(255,150,200,.12)"><svg viewBox="0 0 24 24" style="stroke:#ff96c8"><path d="M4 20V10M9.5 20V4M15 20v-7M20.5 20V7"/></svg></span><span class="fee">Fee 1,600</span></div>
+      <h3>Market Theatre</h3><p>Stage a frenzy. The expensive one: make the whole room watch your play. Maximum attention, maximum scrutiny — timing is everything.</p>
+      <div class="heat">HEAT <b>high</b> · the closer's tool, not the opener's</div>
+    </div>
+  </div>
+
+  <div style="height:44px"></div>
+  <div class="card reveal" style="display:grid;grid-template-columns:1fr 1fr;gap:34px" id="scoringCard">
+    <div>
+      <span class="eyebrow">Scoring</span>
+      <h3 style="font-size:24px;margin-top:16px">No points per round. The final balance is the score.</h3>
+      <p style="margin-top:10px">Fantasy-sports logic, market-manipulation game: after round 12 your standing is cash plus leftover inventory marked at the final close with a 40% haircut. Profit above the 200,000 start becomes season points and moves you up the persistent ladder; a loss scores zero and drops you. Break even and you stand still. Hoarding shares into the bell is a strategy — just not a free one.</p>
+    </div>
+    <div>
+      <span class="eyebrow">Seasons &amp; rewards</span>
+      <h3 style="font-size:24px;margin-top:16px">Ranked seasons, honest slots.</h3>
+      <p style="margin-top:10px">The season frame — leaderboard, ladder, sponsor reward slots — is visible from day one. Season 1's reward slots are <b style="color:var(--amber)">unfunded · no payout</b>, and the game says so on the season screen rather than dressing up empty slots as prizes. A funded season only opens after escrow is verified, never on an announcement.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="position" style="background:var(--bg2);border-block:1px solid var(--line)"><div class="wrap">
+  <div class="sec-head reveal">
+    <span class="eyebrow">Position</span>
+    <h2>Not a prediction market. Not a trading sim. <span class="accent">The other side of the trade.</span></h2>
+    <p>Most on-chain games ask you to forecast a price or out-trade a chart. BandarGame puts you behind the curtain: your skill is manufacturing and exiting attention against a price path you do not control.</p>
+  </div>
+  <div class="quad-wrap">
+    <div class="quad reveal" aria-hidden="true">
+      <span class="q-label" style="top:14px;left:16px">Hidden state</span>
+      <span class="q-label" style="bottom:14px;left:16px">Public state</span>
+      <span class="q-label" style="bottom:14px;right:16px">You move the crowd</span>
+      <span class="q-label" style="top:14px;right:16px;text-align:right">You call the price</span>
+      <div class="dot us" style="left:76%;top:24%"><i></i><span>BandarGame</span></div>
+      <div class="dot" style="left:24%;top:30%"><i></i><span>Confidential DeFi</span></div>
+      <div class="dot" style="left:72%;top:72%"><i></i><span>Trading games</span></div>
+      <div class="dot" style="left:30%;top:76%"><i></i><span>Prediction markets</span></div>
+      <div class="dot" style="left:52%;top:58%"><i></i><span>Public order-book games</span></div>
+    </div>
+    <div class="reveal">
+      <ul class="tick" style="font-size:16px;gap:14px">
+        <li><b style="color:var(--text)">vs prediction markets</b> — there is no YES/NO to call. The next close is hidden precisely so forecasting is not the skill; working the queue is.</li>
+        <li><b style="color:var(--text)">vs trading games</b> — a high quote you cannot sell into is worthless. Fills, capacity and fatigue decide, not chart-reading.</li>
+        <li><b style="color:var(--text)">vs confidential DeFi</b> — encryption here is not a privacy wrapper on a known product. The crowd's reaction function itself runs on ciphertext.</li>
+        <li><b style="color:var(--text)">vs server-hidden games</b> — the secret is not “trust our backend”. Commitments are published up front and the mirror verifies against them.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<section id="live"><div class="wrap">
+  <div class="sec-head reveal">
+    <span class="eyebrow">Live now</span>
+    <h2>Deployed, sealed, and being playtested <span class="accent">on Sepolia today.</span></h2>
+    <p>Not a mockup: the contract is live, a season is running, and the demo connects a real wallet to real FHE transactions. Testnet only, fictional stock, no real money anywhere in the loop.</p>
+  </div>
+  <div class="stats">
+    <div class="stat reveal"><div class="v">46</div><div class="k">contract tests passing, 0 failing — the suite caught 4 real defects pre-deploy</div></div>
+    <div class="stat reveal"><div class="v">12</div><div class="k">rounds per season · 60 actions each · 2 long rounds</div></div>
+    <div class="stat reveal"><div class="v">10,000</div><div class="k">unit float · your bankroll can only ever hold a slice of it</div></div>
+    <div class="stat reveal"><div class="v">19%</div><div class="k">HCU headroom on the core action, inside Zama's caps</div></div>
+  </div>
+  <div class="grid2">
+    <div class="card reveal">
+      <h3 style="margin-top:0">Play the demo</h3>
+      <p>The game site: connect Phantom or Rabby on Ethereum Sepolia, take your seat, and work a live season — live chart, tool cards, crowd mood, sealed tape, mirror reveal.</p>
+      <p style="margin-top:18px"><a class="btn" href="https://arrijalu.github.io/bandar-demo-gpt/" target="_blank" rel="noopener">arrijalu.github.io/bandar-demo-gpt →</a></p>
+    </div>
+    <div class="card reveal">
+      <h3 style="margin-top:0">Verify it yourself</h3>
+      <p>Current season contract on Ethereum Sepolia:</p>
+      <p class="addr" style="margin-top:10px"><a href="https://sepolia.etherscan.io/address/0x1A8Dc04499cC4deB19700c50e728843c30759e03" target="_blank" rel="noopener">0x1A8Dc04499cC4deB19700c50e728843c30759e03</a></p>
+      <p style="margin-top:12px">Season commitment, published before play and checked at the mirror:</p>
+      <p class="addr" style="margin-top:8px">0x5aa6432e191e058e7fbaae414593a10937c87dbc0124ea2691a7b6e954bbb050</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="background" style="background:var(--bg2);border-block:1px solid var(--line)"><div class="wrap">
+  <div class="sec-head reveal">
+    <span class="eyebrow">Background</span>
+    <h2>Why this game needs FHE — <span class="accent">and why now</span></h2>
+  </div>
+  <div class="grid2">
+    <div class="card reveal">
+      <h3 style="margin-top:0">The bandar is a real institution</h3>
+      <p>In Southeast Asian retail markets, “bandar” is the word everyone knows: the operator who accumulates quietly, manufactures attention, distributes into the crowd, and leaves before the music stops. Retail traders study bandar behaviour the way poker players study tells — because the book is hidden, the <i>signals</i> are the game. BandarGame turns that folk knowledge into a playable system: heat, fatigue, queue capacity, and an exit that must be earned.</p>
+    </div>
+    <div class="card reveal">
+      <h3 style="margin-top:0">FHE is the first honest way to hide a book on-chain</h3>
+      <p>Zero-knowledge proofs verify statements about hidden data; they do not let a contract <i>compute</i> a crowd's reaction to a hidden position, round after round, for every player at once. Fully homomorphic encryption does. Zama's FHEVM makes that computation practical on Ethereum — encrypted comparisons, encrypted selection, public decryption with proofs when the season opens. BandarGame is built to be unbuildable without it.</p>
+    </div>
+  </div>
+  <div style="height:22px"></div>
+  <table class="reveal">
+    <tr><th>What</th><th>Public during play</th><th>Encrypted until the mirror</th></tr>
+    <tr><td>Your book</td><td>That you entered, your progress</td><td>Inventory, cash, fills, heat, provisional standing</td></tr>
+    <tr><td>Your moves</td><td>One uniform envelope per action</td><td>Direction, size, and which tool you fired</td></tr>
+    <tr><td>The tape</td><td>Commitment hash, revealed closes so far</td><td>Future closes, ticker, dates, provenance manifest</td></tr>
+    <tr><td>The crowd</td><td>Bucketed signal — thin / normal / thick queue</td><td>Exact retail capacity and its draw</td></tr>
+  </table>
+</div></section>
+
+<section id="risks"><div class="wrap">
+  <div class="sec-head reveal">
+    <span class="eyebrow">Honest limits</span>
+    <h2>What this is, and what it is not</h2>
+    <p>Judges should not have to dig for the caveats. Here they are, on the record.</p>
+  </div>
+  <details class="reveal"><summary>Is any real money involved?</summary>
+    <p>No. The stock is fictional, the cash is fictional, the chain is Ethereum Sepolia testnet, and Season 1's sponsor reward slots are explicitly unfunded with no payout. The Zama Season 5 developer bounty is a separate programme from the game's player rewards.</p></details>
+  <details class="reveal"><summary>Who knows the tape in advance?</summary>
+    <p>The season steward who prepares it — that is the trust boundary, and we state it plainly. The commitment prevents substituting closes after play begins; it cannot prevent a leak or a biased window choice. The steward does not play and cannot earn rewards, selection criteria are declared before entries open, and provenance is disclosed at the mirror for anyone to verify against public records. A funded season would require an independent steward and audit first.</p></details>
+  <details class="reveal"><summary>What is not built yet?</summary>
+    <p>Practice mode and the counterfactual “bot that would have front-run you” replay are recorded gaps, not shipped features. The security test spec is thinner than the economy and lifecycle specs. HCU depth headroom on the core action is about 4%, which limits adding mechanics to that path. We would rather list these than have you find them.</p></details>
+  <details class="reveal"><summary>Does encryption make players anonymous?</summary>
+    <p>No, and we do not claim it does. Wallet addresses, timing and progress are observable; players can voluntarily share their private view. What encryption protects is the content of the book and the moves — the part the game is about.</p></details>
+  <details class="reveal"><summary>Is this teaching real manipulation?</summary>
+    <p>It is a fictional simulation with fictional tactics, no broker integration and no real orders — a mirror held up to how thin markets actually behave, including the retail side of every fill at the season mirror. Heat in the game is a game state, not a legal finding about anyone.</p></details>
+
+  <div style="height:56px"></div>
+  <div class="cta reveal">
+    <span class="eyebrow">Season open</span>
+    <h2 style="margin-top:18px">The queue is watching.<br><span class="accent">It just can't see your book.</span></h2>
+    <p>Take your seat in the live Sepolia season, work twelve rounds against a sealed tape, and find out whether you are the bandar — or the exit liquidity.</p>
+    <a class="btn" href="https://arrijalu.github.io/bandar-demo-gpt/" target="_blank" rel="noopener">Play BandarGame →</a>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="foot-grid">
+    <div>
+      <a class="logo" href="#top"><span class="mark">B.</span><span>BandarGame<small>SEALED MARKET · FHEVM</small></span></a>
+      <p style="color:var(--muted);font-size:14.5px;margin-top:16px;max-width:320px">A confidential market-manipulation game. Encrypted books, a sealed tape, and a crowd that reacts to what it cannot see.</p>
+    </div>
+    <div><h4>Game</h4><ul>
+      <li><a href="https://arrijalu.github.io/bandar-demo-gpt/" target="_blank" rel="noopener">Play the demo</a></li>
+      <li><a href="#how">How it plays</a></li>
+      <li><a href="#live">Live season</a></li>
+    </ul></div>
+    <div><h4>Understand</h4><ul>
+      <li><a href="#problem">The problem</a></li>
+      <li><a href="#solution">Why FHE</a></li>
+      <li><a href="#position">Position</a></li>
+      <li><a href="#risks">Honest limits</a></li>
+    </ul></div>
+    <div><h4>Verify</h4><ul>
+      <li><a href="https://sepolia.etherscan.io/address/0x1A8Dc04499cC4deB19700c50e728843c30759e03" target="_blank" rel="noopener">Season contract</a></li>
+      <li><a href="https://docs.zama.org/protocol" target="_blank" rel="noopener">Zama FHEVM docs</a></li>
+      <li><a href="https://www.zama.org/post/zama-developer-program-mainnet-season-5-confidential-gaming" target="_blank" rel="noopener">Season 5 programme</a></li>
+    </ul></div>
+  </div>
+  <div class="foot-note">
+    <span>BandarGame — Zama Developer Program, Season 5: Confidential Gaming. Testnet only · fictional stock · no real money · Season 1 rewards unfunded.</span>
+    <span>Play the crowd. Beat the closing bell.</span>
+  </div>
+</div></footer>
+
+<script>
+// ticker
+(function(){
+  var items=[["KDOK","live flow"],["TAPE","13 closes · sealed"],["BOOK","encrypted"],["CROWD","reacting to ciphertext"],["HEAT","computed, never opened"],["MIRROR","proof-verified reveal"],["SEASON","ranked · ladder live"],["REWARDS S1","unfunded · no payout"]];
+  var html=items.map(function(i){return "<span>"+i[0]+" <b>"+i[1]+"</b></span>"}).join("");
+  document.getElementById("ticker").innerHTML=html+html;
+})();
+// hero chart — living intraround flow anchored at 100
+(function(){
+  var c=document.getElementById("heroChart"),ctx=c.getContext("2d");
+  var priceEl=document.getElementById("heroPrice"),deltaEl=document.getElementById("heroDelta");
+  var anchor=100,price=100,pts=[],t=0,pressure=0;
+  for(var i=0;i<90;i++){price+=(Math.random()-.48)*.55;price+=(anchor-price)*.012;pts.push(price)}
+  function resize(){var r=c.getBoundingClientRect(),d=window.devicePixelRatio||1;c.width=r.width*d;c.height=r.height*d;ctx.setTransform(d,0,0,d,0,0)}
+  resize();addEventListener("resize",resize);
+  setInterval(function(){pressure=(Math.random()-.42)*1.6},2600);
+  function frame(){
+    t++;
+    if(t%3===0){
+      price+=pressure*.06+(Math.random()-.5)*.5+(anchor-price)*.008;
+      price=Math.max(88,Math.min(114,price));
+      pts.push(price);pts.shift();
+    }
+    var w=c.getBoundingClientRect().width,h=c.getBoundingClientRect().height;
+    var min=Math.min.apply(null,pts.concat([anchor]))-1.5,max=Math.max.apply(null,pts.concat([anchor]))+1.5;
+    var X=function(i){return i/(pts.length-1)*w},Y=function(v){return h-((v-min)/(max-min))*h};
+    ctx.clearRect(0,0,w,h);
+    ctx.strokeStyle="rgba(157,184,162,.14)";ctx.lineWidth=1;
+    for(var g=1;g<4;g++){ctx.beginPath();ctx.moveTo(0,h*g/4);ctx.lineTo(w,h*g/4);ctx.stroke()}
+    ctx.setLineDash([5,5]);ctx.strokeStyle="rgba(238,246,234,.4)";
+    ctx.beginPath();ctx.moveTo(0,Y(anchor));ctx.lineTo(w,Y(anchor));ctx.stroke();ctx.setLineDash([]);
+    var up=price>=anchor,col=up?"#c8f169":"#ff7a6b";
+    var grad=ctx.createLinearGradient(0,0,0,h);
+    grad.addColorStop(0,up?"rgba(200,241,105,.30)":"rgba(255,122,107,.30)");
+    grad.addColorStop(1,"rgba(0,0,0,0)");
+    ctx.beginPath();pts.forEach(function(p,i){i?ctx.lineTo(X(i),Y(p)):ctx.moveTo(X(i),Y(p))});
+    ctx.lineTo(w,h);ctx.lineTo(0,h);ctx.closePath();ctx.fillStyle=grad;ctx.fill();
+    ctx.beginPath();pts.forEach(function(p,i){i?ctx.lineTo(X(i),Y(p)):ctx.moveTo(X(i),Y(p))});
+    ctx.strokeStyle=col;ctx.lineWidth=2.6;ctx.lineJoin="round";ctx.stroke();
+    var hx=X(pts.length-1),hy=Y(price),pulse=5+Math.sin(t*.12)*2;
+    ctx.beginPath();ctx.arc(hx,hy,pulse+5,0,7);ctx.fillStyle=up?"rgba(200,241,105,.22)":"rgba(255,122,107,.22)";ctx.fill();
+    ctx.beginPath();ctx.arc(hx,hy,4.5,0,7);ctx.fillStyle=col;ctx.fill();
+    ctx.strokeStyle="#0a120c";ctx.lineWidth=2;ctx.stroke();
+    priceEl.textContent=price.toFixed(1);
+    var d=(price-anchor)/anchor*100;
+    deltaEl.textContent=(d>=0?"▲ ":"▼ ")+Math.abs(d).toFixed(1)+"% vs last close";
+    deltaEl.style.color=up?"#9fe870":"#ff7a6b";
+    requestAnimationFrame(frame);
+  }
+  frame();
+})();
+// reveal on scroll
+(function(){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});
+  document.querySelectorAll(".reveal").forEach(function(el){io.observe(el)});
+})();
+</script>
+</body>
+</html>
