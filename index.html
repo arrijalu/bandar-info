@@ -188,29 +188,41 @@ nav{position:sticky}
   <div>
     <span class="eyebrow">Zama Season 5 · Confidential Gaming</span>
     <h1>You've always been retail.<br><span class="l2">Now be the whale.</span></h1>
+    <p class="sub"><b style="color:var(--lime2)">Objective:</b> Build a hidden position, buy exit capacity, and outlast rivals before the sealed historical tape ends.</p>
     <p class="sub">Retail always assumes the bandar has it easy — deep pockets, spray the money, move the crowd. Fate flips here: <b>you are the whale</b>, building a hidden position against a sealed real tape and getting out before it turns.</p>
     <div class="hero-cta">
-      <a class="btn" href="https://arrijalu.github.io/bandar-demo-gpt/#room" target="_blank" rel="noopener">Enter the room →</a>
+      <a class="btn" href="https://arrijalu.github.io/bandar-demo-gpt/?mode=practice#welcome" target="_blank" rel="noopener">★ Judge route: Practice →</a>
       <a class="btn ghost" href="#how">How it plays</a>
     </div>
     <div class="hero-facts">
       <span class="chip"><b>8</b> rounds · 120s each (round 5: 180s) · 9 sealed real closes</span>
-      <span class="chip"><b>60</b> actions / round</span>
-      <span class="chip">Start <b>200,000</b> · final balance rules</span>
+      <span class="chip"><b>60</b> actions / round cap (practical throughput is lower)</span>
+      <span class="chip">Start <b>200,000</b> · ranked points = nonnegative profit · ladder = signed result</span>
       <span class="chip">Ethereum <b>Sepolia</b> · Zama FHEVM</span>
+    </div>
+  <div class="card" style="margin-top:22px" id="judge-quickstart">
+      <span class="eyebrow">⚖️ Judge quickstart</span>
+      <p style="margin-top:10px"><b style="color:var(--text)">Practice is the default judge route</b> (8 rounds × 30s, no ladder at stake). Live phase + joinability, read from Sepolia before any wallet connection:</p>
+      <ul class="tick" style="margin-top:10px">
+        <li>Practice: <b style="color:var(--lime2)" data-live-status="practice">checking Sepolia…</b></li>
+        <li>Ranked Season 11: <b style="color:var(--lime2)" data-live-status="ranked">checking Sepolia…</b></li>
+        <li>Liquidation Season 12: <b style="color:var(--lime2)" data-live-status="liquidation">checking Sepolia…</b></li>
+      </ul>
+      <p style="margin-top:10px"><b style="color:var(--text)">Network &amp; gas first:</b> Ethereum Sepolia; each ACT costs ~15.67M gas in free test ETH only (bankroll is mock; at 1 gwei that is ~0.0157 ETH — testnet pricing is not a production cost estimate). Faucets: <a href="https://sepoliafaucet.com/" target="_blank" rel="noopener" style="color:var(--lime2)">sepoliafaucet.com</a> · <a href="https://cloud.google.com/application/web3/faucet/ethereum/sepolia" target="_blank" rel="noopener" style="color:var(--lime2)">Google Cloud faucet</a> · <a href="https://www.alchemy.com/faucets/ethereum-sepolia" target="_blank" rel="noopener" style="color:var(--lime2)">Alchemy faucet</a>.</p>
+      <p style="margin-top:10px"><b style="color:var(--text)">No wallet?</b> The game page carries a <a href="https://arrijalu.github.io/bandar-demo-gpt/#welcome" target="_blank" rel="noopener" style="color:var(--lime2)">completed Season 4 mirror</a> (standings + tape verification, no wallet) and a simulated demo. <b style="color:var(--text)">Capacity ≠ price:</b> tools change retail exit capacity and heat; they never change the sealed price.</p>
     </div>
   </div>
   <div class="chart-card" aria-hidden="true">
     <div class="chart-top">
       <div>
-        <div class="pair">KDOK (alias) · REAL TAPE, SEALED · LIVE FLOW</div>
+        <div class="pair">KDOK (alias) · INDICATIVE FLOW — NOT SETTLEMENT PRICE · CLOSE SEALED</div>
         <div class="chart-price" id="heroPrice">100.0</div>
         <div class="chart-delta" id="heroDelta">▲ 0.0% vs last close</div>
       </div>
       <span class="live-pill">● CLOSE SEALED</span>
     </div>
     <canvas id="heroChart"></canvas>
-    <div class="chart-foot"><span>ANCHOR = LAST REVEALED CLOSE</span><span class="sealed">YOUR BOOK: ENCRYPTED 🔒</span></div>
+    <div class="chart-foot"><span>INDICATIVE FLOW — NOT SETTLEMENT PRICE · ANCHOR = LAST REVEALED CLOSE</span><span class="sealed">YOUR BOOK: ENCRYPTED 🔒</span></div>
   </div>
 </div></div></header>
 
@@ -238,7 +250,7 @@ nav{position:sticky}
     <div class="card reveal">
       <div class="icon"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15" r="1.6"/></svg></div>
       <h3>Encrypted book, public rules</h3>
-      <p>Be a Whale runs the whole ledger under fully homomorphic encryption. The contract computes on ciphertext; nobody — not rivals, not spectators, not us — reads your position during play.</p>
+      <p>Be a Whale runs the whole ledger under fully homomorphic encryption. The contract computes on ciphertext; rivals and spectators cannot read your position during play. Action payloads and books are encrypted; wallet addresses, action counts and explicitly published results remain public. Book state is stored on-chain as ciphertext; authorized users decrypt their own book, and specified results are publicly revealed.</p>
       <ul class="tick">
         <li>Inventory, cash, fills and heat stay encrypted</li>
         <li>The crowd reacts to your encrypted share of the float</li>
@@ -329,20 +341,20 @@ nav{position:sticky}
   <div class="sec-head reveal">
     <span class="eyebrow">How it plays</span>
     <h2>Eight rounds. One queue. <span class="accent">Your exit is the skill.</span></h2>
-    <p>Start with 200,000 in mock cash and no shares. Rounds run 120 seconds; round 5 is the 180-second nerve round. Practice rounds run 30 seconds. Buy, sell and fire tools repeatedly — up to 60 actions a round — then the bell locks the room and the next close drops.</p>
+    <p>Start with 200,000 in mock cash and no shares. Rounds run 120 seconds; round 5 is the 180-second nerve round. Practice rounds run 30 seconds. Buy, sell and fire tools repeatedly — up to 60 actions are allowed per round; practical throughput is lower and depends on encryption, wallet approvals and inclusion — then the bell locks the room and the next close drops.</p>
   </div>
   <div class="steps">
     <div class="step reveal"><div class="num">01</div><h3>Build quietly</h3><p>Accumulate inventory against a retail pool that sells into strength. Your fills, cash and position are encrypted — the queue only feels pressure, never sees the book.</p></div>
     <div class="step reveal"><div class="num">02</div><h3>Make noise</h3><p>Rent attention with manipulation tools. Every push costs cash and raises heat; the crowd's capacity and suspicion respond to your encrypted footprint.</p></div>
     <div class="step reveal"><div class="num">03</div><h3>Sell into your own story</h3><p>Release into the interest you created — but buyer capacity is finite, fatigue is real, and a premium quote on unsold inventory is not money.</p></div>
-    <div class="step reveal"><div class="num">04</div><h3>Beat the bell</h3><p>After round 8, final balance rules: cash plus leftover inventory settled at 95% of the final close (5% haircut, anti-hoarding: exit into retail, do not warehouse); sells execute at 102% of close (retail distribution premium). Profit earns points and climbs the ladder; finish below 200,000 and you drop.</p></div>
+    <div class="step reveal"><div class="num">04</div><h3>Beat the bell</h3><p>After round 8: cash plus leftover inventory settled at 95% of the final close (5% haircut, anti-hoarding: exit into retail, do not warehouse); sells execute at 102% of close (retail distribution premium). Ranked points use nonnegative profit, while ladder movement uses signed results — finish below 200,000 and you drop. Liquidation points use survival, survivor bonus and capped profit share.</p></div>
   </div>
 
   <div style="height:56px"></div>
   <div class="sec-head reveal" style="margin-bottom:32px">
     <span class="eyebrow">The toolkit</span>
     <h2 style="font-size:clamp(26px,3.6vw,40px)">Six ways to move a crowd that can't see you</h2>
-    <p>One parameterised path, one uniform envelope — a KOL rental and a quiet research desk look identical in the public transcript. Fees below are in-game cash: KOL 300, Promo 400, Buzzer 200, Rumor 300, Research 200, Theatre 400. Tools raise your retail exit capacity from a base of 100 toward a cap of 700 — they never move the sealed price. Sells execute at 102% of the close; leftover inventory settles at 95%.</p>
+    <p>One parameterised path, one uniform envelope — a KOL rental and a quiet research desk look identical in the public transcript. Fees below are in-game cash: KOL 300, Promo 400, Buzzer 200, Rumor 300, Research 200, Theatre 400. <b style="color:var(--text)">Capacity ≠ price:</b> tools change retail exit capacity (base 100 toward a cap of 700) and heat — how much of your sell the crowd can absorb. They never change the sealed price; the revealed close sets execution. Your own capacity, heat and fill beside each action show what a tool actually bought. Sells execute at 102% of the close; leftover inventory settles at 95%.</p>
   </div>
   <div class="tools">
     <div class="tool reveal">
@@ -381,8 +393,8 @@ nav{position:sticky}
   <div class="card reveal" style="display:grid;grid-template-columns:1fr 1fr;gap:34px" id="scoringCard">
     <div>
       <span class="eyebrow">Scoring</span>
-      <h3 style="font-size:24px;margin-top:16px">No points per round. The final balance is the score.</h3>
-      <p style="margin-top:10px">Fantasy-sports logic, market-manipulation game: after round 8 your standing is cash plus leftover inventory marked at 95% of the final close (5% haircut); sells execute at 102% of close. Profit above the 200,000 start becomes season points and moves you up the persistent ladder; a loss scores zero and drops you. Break even and you stand still. Hoarding shares into the bell is a strategy — just not a free one.</p>
+      <h3 style="font-size:24px;margin-top:16px">No points per round. The result at the mirror is the score.</h3>
+      <p style="margin-top:10px">Fantasy-sports logic, market-manipulation game: after round 8 your standing is cash plus leftover inventory marked at 95% of the final close (5% haircut); sells execute at 102% of close. Ranked points use nonnegative profit, while ladder movement uses signed results: profit moves you up the persistent ladder, a loss scores zero points and drops you. Liquidation points use survival, survivor bonus and capped profit share. Break even and you stand still. Hoarding shares into the bell is a strategy — just not a free one.</p>
     </div>
     <div>
       <span class="eyebrow">Seasons &amp; rewards</span>
@@ -433,6 +445,12 @@ nav{position:sticky}
     <div class="stat reveal"><div class="v">10,000</div><div class="k">unit float · your bankroll can only ever hold a slice of it</div></div>
     <div class="stat reveal"><div class="v">~5%</div><div class="k">HCU depth headroom (4.73M of 5M cap) on the core action, inside Zama's caps</div></div>
   </div>
+  <div class="card reveal" id="trust-tests" style="margin-bottom:22px">
+      <h3 style="margin-top:0">🔎 Trust &amp; tests — on the record</h3>
+      <p><b style="color:var(--text)">Tape knowledge, by deployment.</b> S11/S12 use operator-known tapes committed before play. Practice uses an encrypted on-chain draw from eight committed candidates known to the operator. The source pool contains five historical periods; practice draws among eight committed candidate tapes. The committed tape cannot be replaced without failing verification — commitment is integrity, not secrecy from the operator.</p>
+      <p style="margin-top:10px"><b style="color:var(--text)">Steward power.</b> The steward can delay reveals or stall progression; it cannot substitute closes, read encrypted books, or play for rewards. This is FHE-backed confidential gameplay with verifiable tape integrity, operator-known candidate tapes and steward-controlled progression — not “fully decentralized”, “trustless”, or “fair randomness”.</p>
+      <p style="margin-top:10px"><b style="color:var(--text)">Tests.</b> The audited source tree reports 55 passing, 13 pending, 0 failing; the public package reports 52 passing, 13 pending, 0 failing, excluding three pool tests not in the public package. The 13 pending are documented skips, none failing: 6 security-spec cases the fixture cannot construct (unregistered-wallet action, double round completion, mirror by non-publisher, mismatched-close reveal, consumed-disclosure reuse, standing for another wallet), 3 season-spec gaps, 2 lifecycle gaps, and 2 scope placeholders (practice in the main ABI — practice shipped as a separate season — and counterfactual front-run replay, designed not built). Contracts + tests: <a href="https://github.com/arrijalu/be-a-whale" target="_blank" rel="noopener" style="color:var(--lime2);border-bottom:1px dashed var(--line2)">github.com/arrijalu/be-a-whale</a></p>
+    </div>
   <div class="grid2">
     <div class="card reveal">
       <h3 style="margin-top:0">Play the demo</h3>
@@ -485,9 +503,9 @@ nav{position:sticky}
   <details class="reveal"><summary>Is any real money involved?</summary>
     <p>The tape is real historical daily stock closes, scaled to 100 with returns x2 clamped ±4% per round (ticker and period sealed until the mirror, then verifiable), the balance is mock/fictional, the chain is Ethereum Sepolia testnet, and the sponsor reward slots are explicitly unfunded with no payout. Not investment. The Zama Season 5 developer bounty is a separate programme from the game's player rewards.</p></details>
   <details class="reveal"><summary>Who knows the tape in advance?</summary>
-    <p>Honestly: the operator who prepares the season knows more than players, and the commitment alone does not fix that. Practice and next seasons use an encrypted draw from 8 committed candidate tapes, so which tape is live is drawn on-chain rather than picked in the open — but the operator still knows all 8 candidates, and as closes reveal round by round they can infer which candidate was drawn before players can. The live ranked Season 11 and liquidation Season 12 predate that draw module: each carries a single tape committed before play, so there the operator knows the tape outright. What the commitment does guarantee in every season is that closes cannot be substituted after play begins, and provenance is disclosed at the mirror for anyone to verify against public records. The steward does not play and cannot earn rewards. A funded season would require an independent steward and audit first.</p></details>
+    <p>Honestly: the operator who prepares the season knows more than players, and the commitment alone does not fix that. Practice and next seasons use an encrypted draw from 8 committed candidate tapes, so which tape is live is drawn on-chain rather than picked in the open — but the operator still knows all 8 candidates, and as closes reveal round by round they can infer which candidate was drawn before players can. The live ranked Season 11 and liquidation Season 12 predate that draw module: each carries a single tape committed before play, so there the operator knows the tape outright. The committed tape cannot be replaced without failing verification. The steward can delay reveals or stall progression. What the commitment does guarantee in every season is that closes cannot be substituted after play begins, and provenance is disclosed at the mirror for anyone to verify against public records. The steward does not play and cannot earn rewards. A funded season would require an independent steward and audit first.</p></details>
   <details class="reveal"><summary>How long does one action actually take?</summary>
-    <p>Measured, not promised. Hiding your move (FHE encrypt + proof) is pre-computed while you decide, so a warm ACT waits ~0s on encryption; a cold 5-move stack measured ~24.5s in Node (browser time not yet sampled). Chain confirmation is ~1 Sepolia block: the last 50 blocks averaged 12.96s, so ~6.5s average wait, ~13s worst, plus receipt polling. That makes a realistic ACT cycle ~10–20s (derived: warm proof + 1 wallet approval + ~1 block), and round close/reveal measured 24.7–25.7s end to end. One action costs 15.66–15.68M gas on-chain — negligible test ETH on Sepolia, but ~0.0157 ETH at a hypothetical 1 gwei, so this design is testnet / cheap-L2 only at current FHE gas. The 60-actions-per-round cap is a cap, not a pace: a batch-capable wallet needs 10 approvals to use it all in a round, a non-batch wallet 60 sequential sign prompts — a realistic round is a handful of considered ACTs.</p></details>
+    <p>Measured, not promised. Hiding your move (FHE encrypt + proof) is pre-computed while you decide, Precomputation can remove the foreground encryption wait; a cold 5-move stack measured ~24.5s in Node. End-to-end browser ACT latency is not yet measured; 10–20 seconds is an estimate. Chain confirmation is ~1 Sepolia block: the last 50 blocks averaged 12.96s, so ~6.5s average wait, ~13s worst, plus receipt polling. Derived from warm proof + 1 wallet approval + ~1 block, that suggests ~10–20s, and round close/reveal measured 24.7–25.7s end to end. Measured gas is approximately 15.67 million per action. Testnet ETH pricing is not a production cost estimate; at 1 gwei this is approximately 0.0157 ETH, so this design is testnet / cheap-L2 only at current FHE gas. The 60-actions-per-round cap is a cap, not a pace: a batch-capable wallet needs 10 approvals to use it all in a round, a non-batch wallet 60 sequential sign prompts — a realistic round is a handful of considered ACTs.</p></details>
   <details class="reveal"><summary>What is not built yet?</summary>
     <p>The counterfactual “bot that would have front-run you” replay is a recorded gap, not a shipped feature. The encrypted tape-pool draw (8 committed candidates) is live for practice/next seasons, not retrofitted into Season 11/12. The security test spec is thinner than the economy and lifecycle specs. HCU depth headroom on the core action is about 5% (4.73M of the 5M cap), which limits adding mechanics to that path. We would rather list these than have you find them.</p></details>
   <details class="reveal"><summary>Does encryption make players anonymous?</summary>
@@ -536,6 +554,31 @@ nav{position:sticky}
   </div>
 </div></footer>
 
+<script>
+// Judge quickstart: live phase/joinability per mode, plain eth_call, no wallet.
+(function(){
+  var RPC="https://ethereum-sepolia-rpc.publicnode.com";
+  var targets={ranked:"0xdb343189E7A924298e5F00ed08721b47416A3952",
+    liquidation:"0xBbD754247295a3bDA8F30b063BDf5bA8553fbd5F",practice:null};
+  function call(to,data){return fetch(RPC,{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({jsonrpc:"2.0",id:1,method:"eth_call",params:[{to:to,data:data},"latest"]})})
+    .then(function(r){return r.json()}).then(function(j){if(!j.result)throw new Error("rpc");return j.result})}
+  function words(h){var out=[];for(var i=2;i+64<=h.length;i+=64)out.push(BigInt("0x"+h.slice(i,i+64)));return out}
+  function label(info){var who=info.entrants+" entrant"+(info.entrants===1?"":"s");
+    if(info.phase===0)return "Join now · SETUP · "+who;
+    if(info.phase===4)return "View results · MIRROR · "+who;
+    return "Roster locked · "+["SETUP","OPENING","OPEN","LOCKED","MIRROR"][info.phase]+(info.round?" round "+info.round+"/8":"")+" · "+who}
+  function show(key,addr){call(addr,"0xb1a532de").then(function(h){var w=words(h);
+      var el=document.querySelector('[data-live-status="'+key+'"]');
+      if(el)el.textContent=label({phase:Number(w[3]),round:Number(w[4]),entrants:Number(w[5])});})
+    .catch(function(){var el=document.querySelector('[data-live-status="'+key+'"]');
+      if(el)el.textContent="status unavailable — practice/demo still open";});}
+  show("ranked",targets.ranked);show("liquidation",targets.liquidation);
+  call("0xB402815CFB4cFBde80541f03Ad01FE00E879717b","0x8484068b")
+    .then(function(h){show("practice","0x"+words(h)[0].toString(16).padStart(40,"0"));})
+    .catch(function(){show("practice","0x55B90Bcc62f1454fB3dE69D2892138489131A0D9");});
+})();
+</script>
 <script>
 // ticker
 (function(){
