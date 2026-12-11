@@ -457,17 +457,18 @@ nav{position:sticky}
   <div class="grid2">
     <div class="card reveal">
       <h3 style="margin-top:0">Play the demo</h3>
-      <p>No wallet needed to try it: the demo is a full simulated game in your browser. For the live rooms (pool ranked Season 13, ranked Season 11, liquidation Season 12 — 120s rounds, round 5 180s), connect a wallet on Ethereum Sepolia and take your seat. Practice on Sepolia (wallet required), 30s rounds — practice mode is built and playable in the frontend against the on-chain practice season (registry + season 9001, right).</p>
+      <p>No wallet needed to try it: the demo is a full simulated game in your browser. For the live rooms (pool ranked Season 13, ranked Season 11, liquidation Season 12 — 120s rounds, round 5 180s), connect a wallet on Ethereum Sepolia and take your seat. Practice on Sepolia (wallet required), 30s rounds — practice mode is built and playable in the frontend against the on-chain practice season (registry + current season 9002, right).</p>
       <p style="margin-top:18px"><a class="btn" href="https://arrijalu.github.io/bandar-demo-gpt/#demo" target="_blank" rel="noopener">Play demo — no wallet →</a> <a class="btn ghost" href="https://arrijalu.github.io/bandar-demo-gpt/#room" target="_blank" rel="noopener">Live rooms →</a></p>
     </div>
     <div class="card reveal">
       <h3 style="margin-top:0">Verify it yourself</h3>
       <p>Live contracts on Ethereum Sepolia (source-verified):</p>
-      <p class="addr" style="margin-top:10px">Pool Ranked Season 13 (tape drawn on-chain by FHE randomness from 8 private real-history candidates; operator knows the 8, can infer the pick as closes reveal, barred from a seat)<br><a href="https://sepolia.etherscan.io/address/0xe2135a6850dDa422888059d12761428F9495F3ee" target="_blank" rel="noopener">0xe2135a6850dDa422888059d12761428F9495F3ee</a><br>poolRoot 0x8e08517623d81cf32d29c4bdee6cff44fcbeae50ccf013ecb2d3cb6e62b79062<br>draw tx <a href="https://sepolia.etherscan.io/tx/0xe8deb9c4ba62801151fe2499beabd49caf5889eb998c56788d477887b8f09870" target="_blank" rel="noopener">0xe8deb9c4ba62801151fe2499beabd49caf5889eb998c56788d477887b8f09870</a></p>
-      <p class="addr" style="margin-top:10px">Ranked Season 11 (unchanged)<br><a href="https://sepolia.etherscan.io/address/0xdb343189E7A924298e5F00ed08721b47416A3952" target="_blank" rel="noopener">0xdb343189E7A924298e5F00ed08721b47416A3952</a></p>
-      <p class="addr" style="margin-top:10px">Liquidation Season 12 (unchanged)<br><a href="https://sepolia.etherscan.io/address/0xBbD754247295a3bDA8F30b063BDf5bA8553fbd5F" target="_blank" rel="noopener">0xBbD754247295a3bDA8F30b063BDf5bA8553fbd5F</a></p>
-      <p class="addr" style="margin-top:10px">Practice registry (30s rounds)<br><a href="https://sepolia.etherscan.io/address/0xB402815CFB4cFBde80541f03Ad01FE00E879717b" target="_blank" rel="noopener">0xB402815CFB4cFBde80541f03Ad01FE00E879717b</a></p>
-      <p class="addr" style="margin-top:10px">Practice season 9001<br><a href="https://sepolia.etherscan.io/address/0x55B90Bcc62f1454fB3dE69D2892138489131A0D9" target="_blank" rel="noopener">0x55B90Bcc62f1454fB3dE69D2892138489131A0D9</a></p>
+      <p class="addr" style="margin-top:10px">Pool Ranked Season 13 (tape drawn on-chain by FHE randomness from 8 private real-history candidates; operator knows the 8, can infer the pick as closes reveal, barred from a seat)<br><a href="https://sepolia.etherscan.io/address/0xe2135a6850dDa422888059d12761428F9495F3ee#code" target="_blank" rel="noopener">0xe2135a6850dDa422888059d12761428F9495F3ee</a><br>poolRoot 0x8e08517623d81cf32d29c4bdee6cff44fcbeae50ccf013ecb2d3cb6e62b79062<br>draw tx <a href="https://sepolia.etherscan.io/tx/0xe8deb9c4ba62801151fe2499beabd49caf5889eb998c56788d477887b8f09870" target="_blank" rel="noopener">0xe8deb9c4ba62801151fe2499beabd49caf5889eb998c56788d477887b8f09870</a></p>
+      <p class="addr" style="margin-top:10px">Ranked Season 11 (unchanged)<br><a href="https://sepolia.etherscan.io/address/0xdb343189E7A924298e5F00ed08721b47416A3952#code" target="_blank" rel="noopener">0xdb343189E7A924298e5F00ed08721b47416A3952</a></p>
+      <p class="addr" style="margin-top:10px">Liquidation Season 12 (unchanged)<br><a href="https://sepolia.etherscan.io/address/0xBbD754247295a3bDA8F30b063BDf5bA8553fbd5F#code" target="_blank" rel="noopener">0xBbD754247295a3bDA8F30b063BDf5bA8553fbd5F</a></p>
+      <p class="addr" style="margin-top:10px">Practice registry (30s rounds)<br><a href="https://sepolia.etherscan.io/address/0xB402815CFB4cFBde80541f03Ad01FE00E879717b#code" target="_blank" rel="noopener">0xB402815CFB4cFBde80541f03Ad01FE00E879717b</a></p>
+      <p class="addr" style="margin-top:10px">Practice season 9002 (current)<br><a href="https://sepolia.etherscan.io/address/0x4F83744F7eE196E31B975dE3a0df5018515bEA63#code" target="_blank" rel="noopener">0x4F83744F7eE196E31B975dE3a0df5018515bEA63</a></p>
+      <p style="margin-top:10px">Second, Etherscan-independent proof: all five contracts above are also verified on Sourcify (match on all five; S11 runtime match, the rest creation+runtime) — e.g. <a href="https://sourcify.dev/server/v2/contract/11155111/0xe2135a6850dDa422888059d12761428F9495F3ee" target="_blank" rel="noopener">S13 on Sourcify</a>, <a href="https://sourcify.dev/server/v2/contract/11155111/0xdb343189E7A924298e5F00ed08721b47416A3952" target="_blank" rel="noopener">S11</a>, <a href="https://sourcify.dev/server/v2/contract/11155111/0xBbD754247295a3bDA8F30b063BDf5bA8553fbd5F" target="_blank" rel="noopener">S12</a>, <a href="https://sourcify.dev/server/v2/contract/11155111/0x4F83744F7eE196E31B975dE3a0df5018515bEA63" target="_blank" rel="noopener">practice 9002</a>, <a href="https://sourcify.dev/server/v2/contract/11155111/0xB402815CFB4cFBde80541f03Ad01FE00E879717b" target="_blank" rel="noopener">registry</a>. Address links above open the Etherscan Code tab.</p>
       <p style="margin-top:14px">Contracts + tests are public: <a href="https://github.com/arrijalu/be-a-whale" target="_blank" rel="noopener" style="color:var(--lime2);border-bottom:1px dashed var(--line2)">https://github.com/arrijalu/be-a-whale</a></p>
     </div>
   </div>
@@ -544,10 +545,11 @@ nav{position:sticky}
       <li><a href="#risks">Honest limits</a></li>
     </ul></div>
     <div><h4>Verify</h4><ul>
-      <li><a href="https://sepolia.etherscan.io/address/0xe2135a6850dDa422888059d12761428F9495F3ee" target="_blank" rel="noopener">Pool Ranked Season 13 contract</a></li>
-      <li><a href="https://sepolia.etherscan.io/address/0xdb343189E7A924298e5F00ed08721b47416A3952" target="_blank" rel="noopener">Ranked Season 11 contract</a></li>
-      <li><a href="https://sepolia.etherscan.io/address/0xBbD754247295a3bDA8F30b063BDf5bA8553fbd5F" target="_blank" rel="noopener">Liquidation Season 12 contract</a></li>
-      <li><a href="https://sepolia.etherscan.io/address/0xB402815CFB4cFBde80541f03Ad01FE00E879717b" target="_blank" rel="noopener">Practice registry</a></li>
+      <li><a href="https://sepolia.etherscan.io/address/0xe2135a6850dDa422888059d12761428F9495F3ee#code" target="_blank" rel="noopener">Pool Ranked Season 13 contract</a></li>
+      <li><a href="https://sepolia.etherscan.io/address/0xdb343189E7A924298e5F00ed08721b47416A3952#code" target="_blank" rel="noopener">Ranked Season 11 contract</a></li>
+      <li><a href="https://sepolia.etherscan.io/address/0xBbD754247295a3bDA8F30b063BDf5bA8553fbd5F#code" target="_blank" rel="noopener">Liquidation Season 12 contract</a></li>
+      <li><a href="https://sepolia.etherscan.io/address/0xB402815CFB4cFBde80541f03Ad01FE00E879717b#code" target="_blank" rel="noopener">Practice registry</a></li>
+      <li><a href="https://sepolia.etherscan.io/address/0x4F83744F7eE196E31B975dE3a0df5018515bEA63#code" target="_blank" rel="noopener">Practice season 9002 contract</a></li>
       <li><a href="https://github.com/arrijalu/be-a-whale" target="_blank" rel="noopener">Contracts + tests (GitHub)</a></li>
       <li><a href="https://docs.zama.org/protocol" target="_blank" rel="noopener">Zama FHEVM docs</a></li>
       <li><a href="https://www.zama.org/post/zama-developer-program-mainnet-season-5-confidential-gaming" target="_blank" rel="noopener">Season 5 programme</a></li>
@@ -581,7 +583,7 @@ nav{position:sticky}
   show("pool",targets.pool);show("ranked",targets.ranked);show("liquidation",targets.liquidation);
   call("0xB402815CFB4cFBde80541f03Ad01FE00E879717b","0x8484068b")
     .then(function(h){show("practice","0x"+words(h)[0].toString(16).padStart(40,"0"));})
-    .catch(function(){show("practice","0x55B90Bcc62f1454fB3dE69D2892138489131A0D9");});
+    .catch(function(){show("practice","0x4F83744F7eE196E31B975dE3a0df5018515bEA63");});
 })();
 </script>
 <script>
