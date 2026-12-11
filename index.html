@@ -159,30 +159,32 @@ footer a:hover{color:var(--lime)}
   .steps,.stats{grid-template-columns:1fr 1fr}
   .vs{grid-template-columns:1fr}.vs-mid{padding:2px}
   .foot-grid{grid-template-columns:1fr 1fr}
-  .nav-links{display:none}
+  .nav-links{display:none}.nav-links.open{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:rgba(7,13,9,.97);padding:16px 24px;gap:14px}.menu-btn{display:inline-grid!important}
   section{padding:68px 0}
 }
 @media(max-width:560px){.grid3,.tools,.steps,.stats{grid-template-columns:1fr}.hero{padding-top:128px}#scoringCard{grid-template-columns:1fr!important}}
+.menu-btn{display:none;place-items:center;width:42px;height:42px;border:1px solid var(--line2);border-radius:10px;background:transparent;color:var(--text);font-size:20px;cursor:pointer;margin-left:auto}
 </style>
 </head>
 <body>
 
 <nav><div class="nav-in">
   <a class="logo" href="#top"><span class="mark">B.</span><span>Be a Whale<small>SEALED MARKET · FHEVM</small></span></a>
+  <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" onclick="var n=document.querySelector('.nav-links');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'))">☰</button>
   <div class="nav-links">
     <a href="#problem">Problem</a><a href="#solution">Solution</a><a href="#seat">The seat</a><a href="#how">How it plays</a>
     <a href="#position">Position</a><a href="#live">Live now</a><a href="#risks">Honest limits</a>
   </div>
-  <a class="btn small" href="https://arrijalu.github.io/bandar-demo-gpt/" target="_blank" rel="noopener">Play the demo →</a>
+  <a class="btn small" href="https://arrijalu.github.io/bandar-demo-gpt/#demo" target="_blank" rel="noopener">Play the demo →</a>
 </div></nav>
 
 <header class="hero" id="top"><div class="wrap"><div class="hero-grid">
   <div>
     <span class="eyebrow">Zama Season 5 · Confidential Gaming</span>
     <h1>You've always been retail.<br><span class="l2">Now be the whale.</span></h1>
-    <p class="sub">Most web3 players are retail — and retail always assumes the bandar has it easy: deep pockets, spray the money, move the crowd. Fate flips here. You are the <b>whale</b>, the bandar — the operator behind a real historical stock tape. Build a position nobody can see, pay for attention, work the queue, and get out before the tape turns. The game tests that assumption: can your skill carry the seat you always envied, or do you get sidelined and learn that being the bandar is hard too? Your inventory, cash and heat are <b>FHE-encrypted on Ethereum Sepolia</b>; the crowd reacts to a book it cannot read.</p>
+    <p class="sub">Retail always assumes the bandar has it easy — deep pockets, spray the money, move the crowd. Fate flips here: <b>you are the whale</b>, building a hidden position against a sealed real tape and getting out before it turns.</p>
     <div class="hero-cta">
-      <a class="btn" href="https://arrijalu.github.io/bandar-demo-gpt/" target="_blank" rel="noopener">Enter the room →</a>
+      <a class="btn" href="https://arrijalu.github.io/bandar-demo-gpt/#room" target="_blank" rel="noopener">Enter the room →</a>
       <a class="btn ghost" href="#how">How it plays</a>
     </div>
     <div class="hero-facts">
@@ -195,7 +197,7 @@ footer a:hover{color:var(--lime)}
   <div class="chart-card" aria-hidden="true">
     <div class="chart-top">
       <div>
-        <div class="pair">KDOK / FICTIONAL · LIVE FLOW</div>
+        <div class="pair">KDOK (alias) · REAL TAPE, SEALED · LIVE FLOW</div>
         <div class="chart-price" id="heroPrice">100.0</div>
         <div class="chart-delta" id="heroDelta">▲ 0.0% vs last close</div>
       </div>
@@ -327,45 +329,45 @@ footer a:hover{color:var(--lime)}
     <div class="step reveal"><div class="num">01</div><h3>Build quietly</h3><p>Accumulate inventory against a retail pool that sells into strength. Your fills, cash and position are encrypted — the queue only feels pressure, never sees the book.</p></div>
     <div class="step reveal"><div class="num">02</div><h3>Make noise</h3><p>Rent attention with manipulation tools. Every push costs cash and raises heat; the crowd's capacity and suspicion respond to your encrypted footprint.</p></div>
     <div class="step reveal"><div class="num">03</div><h3>Sell into your own story</h3><p>Release into the interest you created — but buyer capacity is finite, fatigue is real, and a premium quote on unsold inventory is not money.</p></div>
-    <div class="step reveal"><div class="num">04</div><h3>Beat the bell</h3><p>After round 8, final balance rules: cash plus leftover inventory settled at 75% of the final close (25% haircut, anti-hoarding: exit into retail, do not warehouse). Profit earns points and climbs the ladder; finish below 200,000 and you drop.</p></div>
+    <div class="step reveal"><div class="num">04</div><h3>Beat the bell</h3><p>After round 8, final balance rules: cash plus leftover inventory settled at 95% of the final close (5% haircut, anti-hoarding: exit into retail, do not warehouse); sells execute at 102% of close (retail distribution premium). Profit earns points and climbs the ladder; finish below 200,000 and you drop.</p></div>
   </div>
 
   <div style="height:56px"></div>
   <div class="sec-head reveal" style="margin-bottom:32px">
     <span class="eyebrow">The toolkit</span>
-    <h2 style="font-size:clamp(26px,3.6vw,40px)">Five ways to move a crowd that can't see you</h2>
+    <h2 style="font-size:clamp(26px,3.6vw,40px)">Six ways to move a crowd that can't see you</h2>
     <p>One parameterised path, one uniform envelope — a KOL rental and a quiet research desk look identical in the public transcript. Fees below are in-game cash.</p>
   </div>
   <div class="tools">
     <div class="tool reveal">
-      <div class="t-head"><span class="t-ico" style="background:rgba(200,241,105,.12)"><svg viewBox="0 0 24 24" style="stroke:#c8f169"><path d="M3 11v3l4 1 2 5h2l-1.8-5.2L21 18V5L7 9.5 3 11Z"/><path d="M21 9a4 4 0 0 1 0 5"/></svg></span><span class="fee">Fee 800</span></div>
+      <div class="t-head"><span class="t-ico" style="background:rgba(200,241,105,.12)"><svg viewBox="0 0 24 24" style="stroke:#c8f169"><path d="M3 11v3l4 1 2 5h2l-1.8-5.2L21 18V5L7 9.5 3 11Z"/><path d="M21 9a4 4 0 0 1 0 5"/></svg></span><span class="fee">Fee 300</span></div>
       <h3>KOL Rental</h3><p>Rent a voice. A named personality points at your stock and the queue looks up — strong first bump, weaker every time you reuse the same face.</p>
-      <div class="heat">HEAT <b>moderate</b> · leaves a sponsorship trail</div>
+      <div class="heat">HEAT <b>+80</b> · leaves a sponsorship trail</div>
     </div>
     <div class="tool reveal">
-      <div class="t-head"><span class="t-ico" style="background:rgba(255,196,107,.12)"><svg viewBox="0 0 24 24" style="stroke:#ffc46b"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6L12 16.7 6.6 19.6l1.1-6L3.2 9.4l6.1-.8L12 3Z"/></svg></span><span class="fee">Fee 1,200</span></div>
+      <div class="t-head"><span class="t-ico" style="background:rgba(255,196,107,.12)"><svg viewBox="0 0 24 24" style="stroke:#ffc46b"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6L12 16.7 6.6 19.6l1.1-6L3.2 9.4l6.1-.8L12 3Z"/></svg></span><span class="fee">Fee 400</span></div>
       <h3>Promo Blast</h3><p>Paid reach. A labelled placement on the market screen — broad, blunt, and gone by next round. The queue has seen this ad before.</p>
-      <div class="heat">HEAT <b>low</b> · fatigue builds with repetition</div>
+      <div class="heat">HEAT <b>+110</b> · fatigue builds with repetition</div>
     </div>
     <div class="tool reveal">
-      <div class="t-head"><span class="t-ico" style="background:rgba(255,122,107,.12)"><svg viewBox="0 0 24 24" style="stroke:#ff7a6b"><circle cx="7" cy="9" r="3"/><circle cx="17" cy="9" r="3"/><path d="M2.5 20c.6-3 2.4-4.5 4.5-4.5S11 17 11.5 20M12.5 20c.6-3 2.4-4.5 4.5-4.5s3.9 1.5 4.5 4.5"/></svg></span><span class="fee">Fee 600</span></div>
+      <div class="t-head"><span class="t-ico" style="background:rgba(255,122,107,.12)"><svg viewBox="0 0 24 24" style="stroke:#ff7a6b"><circle cx="7" cy="9" r="3"/><circle cx="17" cy="9" r="3"/><path d="M2.5 20c.6-3 2.4-4.5 4.5-4.5S11 17 11.5 20M12.5 20c.6-3 2.4-4.5 4.5-4.5s3.9 1.5 4.5 4.5"/></svg></span><span class="fee">Fee 200</span></div>
       <h3>Buzzer Army</h3><p>Loud crowd. Coordinated accounts flood the room — the strongest immediate attention, the fastest fade, and a coordination signal if you lean on it.</p>
-      <div class="heat">HEAT <b>highest</b> · copies count as one signal</div>
+      <div class="heat">HEAT <b>+160, highest</b> · copies count as one signal</div>
     </div>
     <div class="tool reveal">
-      <div class="t-head"><span class="t-ico" style="background:rgba(160,200,255,.12)"><svg viewBox="0 0 24 24" style="stroke:#a0c8ff"><path d="M4 5h16v11H9l-5 4V5Z"/><path d="M8 9h8M8 12.5h5"/></svg></span><span class="fee">Fee 1,000</span></div>
+      <div class="t-head"><span class="t-ico" style="background:rgba(160,200,255,.12)"><svg viewBox="0 0 24 24" style="stroke:#a0c8ff"><path d="M4 5h16v11H9l-5 4V5Z"/><path d="M8 9h8M8 12.5h5"/></svg></span><span class="fee">Fee 300</span></div>
       <h3>Rumor Wire</h3><p>Plant a story. An insider-flavoured whisper with a delayed onset and committed buyer capacity — and a collapse risk you can read in the momentum.</p>
-      <div class="heat">HEAT <b>delayed</b> · two rounds of committed demand</div>
+      <div class="heat">HEAT <b>+100, delayed</b> · two rounds of committed demand</div>
     </div>
     <div class="tool reveal">
-      <div class="t-head"><span class="t-ico" style="background:rgba(190,160,255,.12)"><svg viewBox="0 0 24 24" style="stroke:#bea0ff"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M8 10.5h5M10.5 8v5"/></svg></span><span class="fee">Fee 900</span></div>
+      <div class="t-head"><span class="t-ico" style="background:rgba(190,160,255,.12)"><svg viewBox="0 0 24 24" style="stroke:#bea0ff"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M8 10.5h5M10.5 8v5"/></svg></span><span class="fee">Fee 200</span></div>
       <h3>Research Desk</h3><p>Real signal. Paid coverage that compounds quietly — low heat, slow build, and a permanent paper trail with your name near it.</p>
-      <div class="heat">HEAT <b>low</b> · compounding, never fully deniable</div>
+      <div class="heat">HEAT <b>+20, low</b> · compounding, never fully deniable</div>
     </div>
     <div class="tool reveal">
-      <div class="t-head"><span class="t-ico" style="background:rgba(255,150,200,.12)"><svg viewBox="0 0 24 24" style="stroke:#ff96c8"><path d="M4 20V10M9.5 20V4M15 20v-7M20.5 20V7"/></svg></span><span class="fee">Fee 1,600</span></div>
+      <div class="t-head"><span class="t-ico" style="background:rgba(255,150,200,.12)"><svg viewBox="0 0 24 24" style="stroke:#ff96c8"><path d="M4 20V10M9.5 20V4M15 20v-7M20.5 20V7"/></svg></span><span class="fee">Fee 400</span></div>
       <h3>Market Theatre</h3><p>Stage a frenzy. The expensive one: make the whole room watch your play. Maximum attention, maximum scrutiny — timing is everything.</p>
-      <div class="heat">HEAT <b>high</b> · the closer's tool, not the opener's</div>
+      <div class="heat">HEAT <b>+130, high</b> · the closer's tool, not the opener's</div>
     </div>
   </div>
 
@@ -374,12 +376,12 @@ footer a:hover{color:var(--lime)}
     <div>
       <span class="eyebrow">Scoring</span>
       <h3 style="font-size:24px;margin-top:16px">No points per round. The final balance is the score.</h3>
-      <p style="margin-top:10px">Fantasy-sports logic, market-manipulation game: after round 8 your standing is cash plus leftover inventory marked at 75% of the final close (25% haircut). Profit above the 200,000 start becomes season points and moves you up the persistent ladder; a loss scores zero and drops you. Break even and you stand still. Hoarding shares into the bell is a strategy — just not a free one.</p>
+      <p style="margin-top:10px">Fantasy-sports logic, market-manipulation game: after round 8 your standing is cash plus leftover inventory marked at 95% of the final close (5% haircut); sells execute at 102% of close. Profit above the 200,000 start becomes season points and moves you up the persistent ladder; a loss scores zero and drops you. Break even and you stand still. Hoarding shares into the bell is a strategy — just not a free one.</p>
     </div>
     <div>
       <span class="eyebrow">Seasons &amp; rewards</span>
       <h3 style="font-size:24px;margin-top:16px">Ranked seasons, honest slots.</h3>
-      <p style="margin-top:10px">The season frame — leaderboard, ladder, sponsor reward slots — is visible from day one. Season 1's reward slots are <b style="color:var(--amber)">unfunded · no payout</b>, and the game says so on the season screen rather than dressing up empty slots as prizes. A funded season only opens after escrow is verified, never on an announcement.</p>
+      <p style="margin-top:10px">The season frame — leaderboard, ladder, sponsor reward slots — is visible from day one. Current seasons' reward slots are <b style="color:var(--amber)">unfunded · no payout</b>, and the game says so on the season screen rather than dressing up empty slots as prizes. A funded season only opens after escrow is verified, never on an announcement.</p>
     </div>
   </div>
 </div></section>
@@ -394,8 +396,8 @@ footer a:hover{color:var(--lime)}
     <div class="quad reveal" aria-hidden="true">
       <span class="q-label" style="top:14px;left:16px">Hidden state</span>
       <span class="q-label" style="bottom:14px;left:16px">Public state</span>
-      <span class="q-label" style="bottom:14px;right:16px">You move the crowd</span>
-      <span class="q-label" style="top:14px;right:16px;text-align:right">You call the price</span>
+      <span class="q-label" style="bottom:14px;right:16px">You call the price</span>
+      <span class="q-label" style="top:14px;right:16px;text-align:right">You move the crowd</span>
       <div class="dot us" style="left:76%;top:24%"><i></i><span>Be a Whale</span></div>
       <div class="dot" style="left:24%;top:30%"><i></i><span>Confidential DeFi</span></div>
       <div class="dot" style="left:72%;top:72%"><i></i><span>Trading games</span></div>
@@ -417,19 +419,19 @@ footer a:hover{color:var(--lime)}
   <div class="sec-head reveal">
     <span class="eyebrow">Live now</span>
     <h2>Deployed, sealed, and being playtested <span class="accent">on Sepolia today.</span></h2>
-    <p>Not a mockup: the contract is live, a season is running, and the demo connects a real wallet to real FHE transactions. Testnet only, real historical tape, mock balance, no real money anywhere in the loop.</p>
+    <p>Not a mockup: the contract is live, a season is running, and the live rooms connect a real wallet to real FHE transactions, and a no-wallet demo runs the same loop simulated. Testnet only, real historical tape, mock balance, no real money anywhere in the loop.</p>
   </div>
   <div class="stats">
     <div class="stat reveal"><div class="v">46</div><div class="k">contract tests passing, 0 failing — the suite caught 4 real defects pre-deploy</div></div>
     <div class="stat reveal"><div class="v">8</div><div class="k">rounds per season · 2 minutes each · round 5 nerve round</div></div>
     <div class="stat reveal"><div class="v">10,000</div><div class="k">unit float · your bankroll can only ever hold a slice of it</div></div>
-    <div class="stat reveal"><div class="v">19%</div><div class="k">HCU headroom on the core action, inside Zama's caps</div></div>
+    <div class="stat reveal"><div class="v">~5%</div><div class="k">HCU depth headroom (4.73M of 5M cap) on the core action, inside Zama's caps</div></div>
   </div>
   <div class="grid2">
     <div class="card reveal">
       <h3 style="margin-top:0">Play the demo</h3>
-      <p>The game site: connect Phantom or Rabby on Ethereum Sepolia, take your seat, and work a live season — live chart, tool cards, crowd mood, sealed tape, mirror reveal.</p>
-      <p style="margin-top:18px"><a class="btn" href="https://arrijalu.github.io/bandar-demo-gpt/" target="_blank" rel="noopener">arrijalu.github.io/bandar-demo-gpt →</a></p>
+      <p>No wallet needed to try it: the demo is a full simulated game in your browser. For the live rooms (ranked Season 11, liquidation Season 12), connect a wallet on Ethereum Sepolia and take your seat.</p>
+      <p style="margin-top:18px"><a class="btn" href="https://arrijalu.github.io/bandar-demo-gpt/#demo" target="_blank" rel="noopener">Play demo — no wallet →</a> <a class="btn ghost" href="https://arrijalu.github.io/bandar-demo-gpt/#room" target="_blank" rel="noopener">Live rooms →</a></p>
     </div>
     <div class="card reveal">
       <h3 style="margin-top:0">Verify it yourself</h3>
@@ -473,11 +475,11 @@ footer a:hover{color:var(--lime)}
     <p>Judges should not have to dig for the caveats. Here they are, on the record.</p>
   </div>
   <details class="reveal"><summary>Is any real money involved?</summary>
-    <p>The tape is real historical weekly stock closes (ticker and period sealed until the mirror, then verifiable), the balance is mock/fictional, the chain is Ethereum Sepolia testnet, and the sponsor reward slots are explicitly unfunded with no payout. Not investment. The Zama Season 5 developer bounty is a separate programme from the game's player rewards.</p></details>
+    <p>The tape is real historical daily stock closes, scaled to 100 with returns x2 clamped ±4% per round (ticker and period sealed until the mirror, then verifiable), the balance is mock/fictional, the chain is Ethereum Sepolia testnet, and the sponsor reward slots are explicitly unfunded with no payout. Not investment. The Zama Season 5 developer bounty is a separate programme from the game's player rewards.</p></details>
   <details class="reveal"><summary>Who knows the tape in advance?</summary>
     <p>The season steward who prepares it — that is the trust boundary, and we state it plainly. The commitment prevents substituting closes after play begins; it cannot prevent a leak or a biased window choice. The steward does not play and cannot earn rewards, selection criteria are declared before entries open, and provenance is disclosed at the mirror for anyone to verify against public records. A funded season would require an independent steward and audit first.</p></details>
   <details class="reveal"><summary>What is not built yet?</summary>
-    <p>Practice mode and the counterfactual “bot that would have front-run you” replay are recorded gaps, not shipped features. The security test spec is thinner than the economy and lifecycle specs. HCU depth headroom on the core action is about 4%, which limits adding mechanics to that path. We would rather list these than have you find them.</p></details>
+    <p>The counterfactual “bot that would have front-run you” replay are recorded gaps, not shipped features. The security test spec is thinner than the economy and lifecycle specs. HCU depth headroom on the core action is about 5% (4.73M of the 5M cap), which limits adding mechanics to that path. We would rather list these than have you find them.</p></details>
   <details class="reveal"><summary>Does encryption make players anonymous?</summary>
     <p>No, and we do not claim it does. Wallet addresses, timing and progress are observable; players can voluntarily share their private view. What encryption protects is the content of the book and the moves — the part the game is about.</p></details>
   <details class="reveal"><summary>Is this teaching real manipulation?</summary>
@@ -499,7 +501,7 @@ footer a:hover{color:var(--lime)}
       <p style="color:var(--muted);font-size:14.5px;margin-top:16px;max-width:320px">A confidential market-manipulation game. Encrypted books, a sealed tape, and a crowd that reacts to what it cannot see.</p>
     </div>
     <div><h4>Game</h4><ul>
-      <li><a href="https://arrijalu.github.io/bandar-demo-gpt/" target="_blank" rel="noopener">Play the demo</a></li>
+      <li><a href="https://arrijalu.github.io/bandar-demo-gpt/#demo" target="_blank" rel="noopener">Play the demo</a></li>
       <li><a href="#how">How it plays</a></li>
       <li><a href="#live">Live season</a></li>
     </ul></div>
@@ -524,7 +526,7 @@ footer a:hover{color:var(--lime)}
 <script>
 // ticker
 (function(){
-  var items=[["KDOK","live flow"],["TAPE","9 closes · sealed"],["BOOK","encrypted"],["CROWD","reacting to ciphertext"],["HEAT","computed, never opened"],["MIRROR","proof-verified reveal"],["SEASON","ranked · ladder live"],["REWARDS S1","unfunded · no payout"]];
+  var items=[["KDOK","live flow"],["TAPE","9 closes · sealed"],["BOOK","encrypted"],["CROWD","reacting to ciphertext"],["HEAT","computed, never opened"],["MIRROR","proof-verified reveal"],["SEASON","ranked · ladder live"],["REWARDS","unfunded · no payout"]];
   var html=items.map(function(i){return "<span>"+i[0]+" <b>"+i[1]+"</b></span>"}).join("");
   document.getElementById("ticker").innerHTML=html+html;
 })();
