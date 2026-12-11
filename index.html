@@ -194,7 +194,7 @@ nav{position:sticky}
       <a class="btn ghost" href="#how">How it plays</a>
     </div>
     <div class="hero-facts">
-      <span class="chip"><b>8</b> rounds · 9 sealed real closes</span>
+      <span class="chip"><b>8</b> rounds · 120s each (round 5: 180s) · 9 sealed real closes</span>
       <span class="chip"><b>60</b> actions / round</span>
       <span class="chip">Start <b>200,000</b> · final balance rules</span>
       <span class="chip">Ethereum <b>Sepolia</b> · Zama FHEVM</span>
@@ -264,7 +264,7 @@ nav{position:sticky}
     <div class="card reveal">
       <div class="icon"><svg viewBox="0 0 24 24"><circle cx="8" cy="12" r="4.5"/><circle cx="16" cy="12" r="4.5"/><path d="M8 7.5v9M16 7.5v9"/></svg></div>
       <h3>A sealed tape of 9 closes</h3>
-      <p>One thin small-cap's real closing path, committed before the season opens — ticker, dates and future closes hidden. Each round reveals one close <i>after</i> choices lock. You manipulate the crowd; you never control the tape.</p>
+      <p>One thin small-cap's real closing path, committed before the season opens — ticker, dates and future closes hidden. Each round reveals one close <i>after</i> choices lock. You manipulate the crowd; you never control the tape. Practice and next seasons draw the tape by encrypted draw from 8 committed candidate tapes; the live ranked Season 11 and liquidation Season 12 predate that module and carry a single committed tape each (see “Who knows the tape?” below).</p>
     </div>
     <div class="card reveal">
       <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 20V9M10 20V4M16 20v-8M22 20H2"/></svg></div>
@@ -329,7 +329,7 @@ nav{position:sticky}
   <div class="sec-head reveal">
     <span class="eyebrow">How it plays</span>
     <h2>Eight rounds. One queue. <span class="accent">Your exit is the skill.</span></h2>
-    <p>Start with 200,000 in mock cash and no shares. Rounds run 2 minutes; round 5 is the 3-minute nerve round. Buy, sell and fire tools repeatedly — up to 60 actions a round — then the bell locks the room and the next close drops.</p>
+    <p>Start with 200,000 in mock cash and no shares. Rounds run 120 seconds; round 5 is the 180-second nerve round. Practice rounds run 30 seconds. Buy, sell and fire tools repeatedly — up to 60 actions a round — then the bell locks the room and the next close drops.</p>
   </div>
   <div class="steps">
     <div class="step reveal"><div class="num">01</div><h3>Build quietly</h3><p>Accumulate inventory against a retail pool that sells into strength. Your fills, cash and position are encrypted — the queue only feels pressure, never sees the book.</p></div>
@@ -342,7 +342,7 @@ nav{position:sticky}
   <div class="sec-head reveal" style="margin-bottom:32px">
     <span class="eyebrow">The toolkit</span>
     <h2 style="font-size:clamp(26px,3.6vw,40px)">Six ways to move a crowd that can't see you</h2>
-    <p>One parameterised path, one uniform envelope — a KOL rental and a quiet research desk look identical in the public transcript. Fees below are in-game cash.</p>
+    <p>One parameterised path, one uniform envelope — a KOL rental and a quiet research desk look identical in the public transcript. Fees below are in-game cash: KOL 300, Promo 400, Buzzer 200, Rumor 300, Research 200, Theatre 400. Tools raise your retail exit capacity from a base of 100 toward a cap of 700 — they never move the sealed price. Sells execute at 102% of the close; leftover inventory settles at 95%.</p>
   </div>
   <div class="tools">
     <div class="tool reveal">
@@ -428,23 +428,25 @@ nav{position:sticky}
     <p>Not a mockup: the contract is live, a season is running, and the live rooms connect a real wallet to real FHE transactions, and a no-wallet demo runs the same loop simulated. Testnet only, real historical tape, mock balance, no real money anywhere in the loop.</p>
   </div>
   <div class="stats">
-    <div class="stat reveal"><div class="v">46</div><div class="k">contract tests passing, 0 failing — the suite caught 4 real defects pre-deploy</div></div>
-    <div class="stat reveal"><div class="v">8</div><div class="k">rounds per season · 2 minutes each · round 5 nerve round</div></div>
+    <div class="stat reveal"><div class="v">Tests</div><div class="k">52 passing, 13 pending, 0 failing in the public repo (verified 11 Dec; full source suite 55 passing incl. 3 pool-spec tests not in the public package) — see the repo README</div></div>
+    <div class="stat reveal"><div class="v">8</div><div class="k">rounds per season · 120s each · round 5 nerve round 180s · practice 30s</div></div>
     <div class="stat reveal"><div class="v">10,000</div><div class="k">unit float · your bankroll can only ever hold a slice of it</div></div>
     <div class="stat reveal"><div class="v">~5%</div><div class="k">HCU depth headroom (4.73M of 5M cap) on the core action, inside Zama's caps</div></div>
   </div>
   <div class="grid2">
     <div class="card reveal">
       <h3 style="margin-top:0">Play the demo</h3>
-      <p>No wallet needed to try it: the demo is a full simulated game in your browser. For the live rooms (ranked Season 11, liquidation Season 12), connect a wallet on Ethereum Sepolia and take your seat.</p>
+      <p>No wallet needed to try it: the demo is a full simulated game in your browser. For the live rooms (ranked Season 11, liquidation Season 12 — 120s rounds, round 5 180s), connect a wallet on Ethereum Sepolia and take your seat. Practice on Sepolia (wallet required), 30s rounds — practice mode is built and playable in the frontend against the on-chain practice season (registry + season 9001, right).</p>
       <p style="margin-top:18px"><a class="btn" href="https://arrijalu.github.io/bandar-demo-gpt/#demo" target="_blank" rel="noopener">Play demo — no wallet →</a> <a class="btn ghost" href="https://arrijalu.github.io/bandar-demo-gpt/#room" target="_blank" rel="noopener">Live rooms →</a></p>
     </div>
     <div class="card reveal">
       <h3 style="margin-top:0">Verify it yourself</h3>
-      <p>Current season contract on Ethereum Sepolia:</p>
-      <p class="addr" style="margin-top:10px"><a href="https://sepolia.etherscan.io/address/0x1A8Dc04499cC4deB19700c50e728843c30759e03" target="_blank" rel="noopener">0x1A8Dc04499cC4deB19700c50e728843c30759e03</a></p>
-      <p style="margin-top:12px">Season commitment, published before play and checked at the mirror:</p>
-      <p class="addr" style="margin-top:8px">0x5aa6432e191e058e7fbaae414593a10937c87dbc0124ea2691a7b6e954bbb050</p>
+      <p>Live contracts on Ethereum Sepolia (source-verified):</p>
+      <p class="addr" style="margin-top:10px">Ranked Season 11<br><a href="https://sepolia.etherscan.io/address/0xdb343189E7A924298e5F00ed08721b47416A3952" target="_blank" rel="noopener">0xdb343189E7A924298e5F00ed08721b47416A3952</a></p>
+      <p class="addr" style="margin-top:10px">Liquidation Season 12<br><a href="https://sepolia.etherscan.io/address/0xBbD754247295a3bDA8F30b063BDf5bA8553fbd5F" target="_blank" rel="noopener">0xBbD754247295a3bDA8F30b063BDf5bA8553fbd5F</a></p>
+      <p class="addr" style="margin-top:10px">Practice registry (30s rounds)<br><a href="https://sepolia.etherscan.io/address/0xB402815CFB4cFBde80541f03Ad01FE00E879717b" target="_blank" rel="noopener">0xB402815CFB4cFBde80541f03Ad01FE00E879717b</a></p>
+      <p class="addr" style="margin-top:10px">Practice season 9001<br><a href="https://sepolia.etherscan.io/address/0x55B90Bcc62f1454fB3dE69D2892138489131A0D9" target="_blank" rel="noopener">0x55B90Bcc62f1454fB3dE69D2892138489131A0D9</a></p>
+      <p style="margin-top:14px">Contracts + tests are public: <a href="https://github.com/arrijalu/be-a-whale" target="_blank" rel="noopener" style="color:var(--lime2);border-bottom:1px dashed var(--line2)">https://github.com/arrijalu/be-a-whale</a></p>
     </div>
   </div>
 </div></section>
@@ -483,9 +485,11 @@ nav{position:sticky}
   <details class="reveal"><summary>Is any real money involved?</summary>
     <p>The tape is real historical daily stock closes, scaled to 100 with returns x2 clamped ±4% per round (ticker and period sealed until the mirror, then verifiable), the balance is mock/fictional, the chain is Ethereum Sepolia testnet, and the sponsor reward slots are explicitly unfunded with no payout. Not investment. The Zama Season 5 developer bounty is a separate programme from the game's player rewards.</p></details>
   <details class="reveal"><summary>Who knows the tape in advance?</summary>
-    <p>The season steward who prepares it — that is the trust boundary, and we state it plainly. The commitment prevents substituting closes after play begins; it cannot prevent a leak or a biased window choice. The steward does not play and cannot earn rewards, selection criteria are declared before entries open, and provenance is disclosed at the mirror for anyone to verify against public records. A funded season would require an independent steward and audit first.</p></details>
+    <p>Honestly: the operator who prepares the season knows more than players, and the commitment alone does not fix that. Practice and next seasons use an encrypted draw from 8 committed candidate tapes, so which tape is live is drawn on-chain rather than picked in the open — but the operator still knows all 8 candidates, and as closes reveal round by round they can infer which candidate was drawn before players can. The live ranked Season 11 and liquidation Season 12 predate that draw module: each carries a single tape committed before play, so there the operator knows the tape outright. What the commitment does guarantee in every season is that closes cannot be substituted after play begins, and provenance is disclosed at the mirror for anyone to verify against public records. The steward does not play and cannot earn rewards. A funded season would require an independent steward and audit first.</p></details>
+  <details class="reveal"><summary>How long does one action actually take?</summary>
+    <p>Measured, not promised. Hiding your move (FHE encrypt + proof) is pre-computed while you decide, so a warm ACT waits ~0s on encryption; a cold 5-move stack measured ~24.5s in Node (browser time not yet sampled). Chain confirmation is ~1 Sepolia block: the last 50 blocks averaged 12.96s, so ~6.5s average wait, ~13s worst, plus receipt polling. That makes a realistic ACT cycle ~10–20s (derived: warm proof + 1 wallet approval + ~1 block), and round close/reveal measured 24.7–25.7s end to end. One action costs 15.66–15.68M gas on-chain — negligible test ETH on Sepolia, but ~0.0157 ETH at a hypothetical 1 gwei, so this design is testnet / cheap-L2 only at current FHE gas. The 60-actions-per-round cap is a cap, not a pace: a batch-capable wallet needs 10 approvals to use it all in a round, a non-batch wallet 60 sequential sign prompts — a realistic round is a handful of considered ACTs.</p></details>
   <details class="reveal"><summary>What is not built yet?</summary>
-    <p>The counterfactual “bot that would have front-run you” replay are recorded gaps, not shipped features. The security test spec is thinner than the economy and lifecycle specs. HCU depth headroom on the core action is about 5% (4.73M of the 5M cap), which limits adding mechanics to that path. We would rather list these than have you find them.</p></details>
+    <p>The counterfactual “bot that would have front-run you” replay is a recorded gap, not a shipped feature. The encrypted tape-pool draw (8 committed candidates) is live for practice/next seasons, not retrofitted into Season 11/12. The security test spec is thinner than the economy and lifecycle specs. HCU depth headroom on the core action is about 5% (4.73M of the 5M cap), which limits adding mechanics to that path. We would rather list these than have you find them.</p></details>
   <details class="reveal"><summary>Does encryption make players anonymous?</summary>
     <p>No, and we do not claim it does. Wallet addresses, timing and progress are observable; players can voluntarily share their private view. What encryption protects is the content of the book and the moves — the part the game is about.</p></details>
   <details class="reveal"><summary>Is this teaching real manipulation?</summary>
@@ -518,7 +522,10 @@ nav{position:sticky}
       <li><a href="#risks">Honest limits</a></li>
     </ul></div>
     <div><h4>Verify</h4><ul>
-      <li><a href="https://sepolia.etherscan.io/address/0x1A8Dc04499cC4deB19700c50e728843c30759e03" target="_blank" rel="noopener">Season contract</a></li>
+      <li><a href="https://sepolia.etherscan.io/address/0xdb343189E7A924298e5F00ed08721b47416A3952" target="_blank" rel="noopener">Ranked Season 11 contract</a></li>
+      <li><a href="https://sepolia.etherscan.io/address/0xBbD754247295a3bDA8F30b063BDf5bA8553fbd5F" target="_blank" rel="noopener">Liquidation Season 12 contract</a></li>
+      <li><a href="https://sepolia.etherscan.io/address/0xB402815CFB4cFBde80541f03Ad01FE00E879717b" target="_blank" rel="noopener">Practice registry</a></li>
+      <li><a href="https://github.com/arrijalu/be-a-whale" target="_blank" rel="noopener">Contracts + tests (GitHub)</a></li>
       <li><a href="https://docs.zama.org/protocol" target="_blank" rel="noopener">Zama FHEVM docs</a></li>
       <li><a href="https://www.zama.org/post/zama-developer-program-mainnet-season-5-confidential-gaming" target="_blank" rel="noopener">Season 5 programme</a></li>
     </ul></div>
