@@ -5,26 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Be a Whale — You've always been retail. Now be the whale.</title>
 <meta name="description" content="A confidential market-manipulation game on Zama FHEVM. Your book is encrypted, the tape is sealed, the crowd reacts to a position it cannot see. Live on Ethereum Sepolia.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23c8f169'/%3E%3Ctext x='32' y='44' font-family='Arial Black,Arial' font-size='34' font-weight='900' text-anchor='middle' fill='%230a120c'%3EB.%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23b6f34d'/%3E%3Ctext x='32' y='44' font-family='Arial Black,Arial' font-size='34' font-weight='900' text-anchor='middle' fill='%230e3446'%3EB.%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#070d09; --bg2:#0a120c; --surface:#0e1a11; --surface2:#122216;
-  --line:#1e3524; --line2:#2a4a32;
-  --text:#eef6ea; --muted:#9db8a2; --faint:#6d8a73;
-  --lime:#c8f169; --lime2:#9fe870; --red:#ff7a6b; --amber:#ffc46b;
+  --bg:#0e3446; --bg2:#0b2a3a; --surface:#17506a; --surface2:#1d5f7c;
+  --line:#2a6b87; --line2:#3d9db8;
+  --text:#eef6f8; --muted:#a8c8d4; --faint:#7fa8b8;
+  --lime:#b6f34d; --lime2:#cdf77a; --red:#ff7a6b; --amber:#ffd166;
+  --teal:#3d9db8; --gold:#ffd166;
   --radius:20px; --max:1180px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
-::selection{background:var(--lime);color:#0a120c}
+::selection{background:var(--lime);color:#0e3446}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
 h1,h2,h3,.display{font-family:Archivo,sans-serif;line-height:1.04;letter-spacing:-.01em}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--lime);border:1px solid var(--line2);border-radius:999px;padding:6px 14px;background:rgba(200,241,105,.06)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--lime);border:1px solid var(--line2);border-radius:999px;padding:6px 14px;background:rgba(182,243,77,.06)}
 .eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 10px var(--lime)}
 section{padding:96px 0;position:relative}
 .sec-head{max-width:760px;margin-bottom:48px}
@@ -32,22 +33,22 @@ section{padding:96px 0;position:relative}
 .sec-head p{color:var(--muted);font-size:17px}
 .accent{color:var(--lime)}
 /* nav */
-nav{position:fixed;inset:0 0 auto 0;z-index:50;backdrop-filter:blur(14px);background:rgba(7,13,9,.78);border-bottom:1px solid var(--line)}
+nav{position:fixed;inset:0 0 auto 0;z-index:50;backdrop-filter:blur(14px);background:rgba(14,52,70,.78);border-bottom:1px solid var(--line)}
 .nav-in{max-width:var(--max);margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:28px}
 .logo{display:flex;align-items:center;gap:12px;font-family:Archivo,sans-serif;font-weight:900;font-size:20px}
-.logo .mark{width:38px;height:38px;border-radius:10px;background:var(--lime);color:#0a120c;display:grid;place-items:center;font-size:19px}
+.logo .mark{width:38px;height:38px;border-radius:10px;background:var(--lime);color:#0e3446;display:grid;place-items:center;font-size:19px}
 .logo small{display:block;font-family:"JetBrains Mono",monospace;font-weight:400;font-size:9.5px;letter-spacing:.22em;color:var(--faint)}
 .nav-links{margin-left:auto;display:flex;gap:26px;font-size:14.5px;font-weight:600;color:var(--muted)}
 .nav-links a:hover{color:var(--lime)}
-.btn{display:inline-flex;align-items:center;gap:9px;background:var(--lime);color:#0a120c;font-weight:800;font-family:Archivo,sans-serif;border-radius:999px;padding:13px 26px;font-size:15.5px;transition:transform .15s,box-shadow .15s;box-shadow:0 0 0 rgba(200,241,105,0)}
-.btn:hover{transform:translateY(-2px);box-shadow:0 10px 34px rgba(200,241,105,.28)}
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--lime);color:#0e3446;font-weight:800;font-family:Archivo,sans-serif;border-radius:999px;padding:13px 26px;font-size:15.5px;transition:transform .15s,box-shadow .15s;box-shadow:0 0 0 rgba(182,243,77,0)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 34px rgba(182,243,77,.28)}
 .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line2)}
 .btn.ghost:hover{border-color:var(--lime);color:var(--lime);box-shadow:none}
 .btn.small{padding:10px 20px;font-size:14px}
 /* hero */
 .hero{padding:168px 0 84px;background:
-  radial-gradient(900px 480px at 82% -10%,rgba(200,241,105,.13),transparent 60%),
-  radial-gradient(700px 420px at 8% 0%,rgba(64,145,84,.16),transparent 60%),var(--bg)}
+  radial-gradient(900px 480px at 82% -10%,rgba(182,243,77,.13),transparent 60%),
+  radial-gradient(700px 420px at 8% 0%,rgba(61,157,184,.16),transparent 60%),var(--bg)}
 .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
 .hero h1{font-size:clamp(46px,6.4vw,82px);font-weight:900;margin:22px 0 20px}
 .hero h1 .l2{color:var(--lime)}
@@ -63,7 +64,7 @@ nav{position:fixed;inset:0 0 auto 0;z-index:50;backdrop-filter:blur(14px);backgr
 .chart-top .pair{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.14em;color:var(--faint)}
 .chart-price{font-family:Archivo,sans-serif;font-weight:900;font-size:40px;line-height:1}
 .chart-delta{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--lime2)}
-.live-pill{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.12em;color:#0a120c;background:var(--lime);border-radius:999px;padding:5px 11px;font-weight:600;white-space:nowrap}
+.live-pill{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.12em;color:#0e3446;background:var(--lime);border-radius:999px;padding:5px 11px;font-weight:600;white-space:nowrap}
 #heroChart{width:100%;height:230px;display:block;margin-top:10px}
 .chart-foot{display:flex;justify-content:space-between;font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--faint);border-top:1px dashed var(--line);padding-top:12px;margin-top:6px}
 .chart-foot .sealed{color:var(--amber)}
@@ -79,7 +80,7 @@ nav{position:fixed;inset:0 0 auto 0;z-index:50;backdrop-filter:blur(14px);backgr
 .card:hover{border-color:var(--line2);transform:translateY(-3px)}
 .card h3{font-size:21px;font-weight:800;margin:14px 0 10px}
 .card p{color:var(--muted);font-size:15.5px}
-.icon{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;background:rgba(200,241,105,.1);border:1px solid var(--line2)}
+.icon{width:50px;height:50px;border-radius:14px;display:grid;place-items:center;background:rgba(182,243,77,.1);border:1px solid var(--line2)}
 .icon svg{width:26px;height:26px;stroke:var(--lime);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .vs{display:grid;grid-template-columns:1fr auto 1fr;gap:22px;align-items:stretch}
 .vs-mid{display:grid;place-items:center;font-family:Archivo,sans-serif;font-weight:900;color:var(--faint);font-size:15px}
@@ -103,7 +104,7 @@ ul.cross li::before{content:"✕";border:none;transform:none;color:var(--red);to
 .tool .t-head{display:flex;justify-content:space-between;align-items:center}
 .tool .t-ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center}
 .tool .t-ico svg{width:24px;height:24px;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.fee{font-family:"JetBrains Mono",monospace;font-size:11.5px;color:#0a120c;background:var(--lime);font-weight:600;border-radius:999px;padding:4px 11px}
+.fee{font-family:"JetBrains Mono",monospace;font-size:11.5px;color:#0e3446;background:var(--lime);font-weight:600;border-radius:999px;padding:4px 11px}
 .tool h3{font-size:18px;font-weight:800}
 .tool p{color:var(--muted);font-size:14.5px;flex:1}
 .tool .heat{font-family:"JetBrains Mono",monospace;font-size:11.5px;color:var(--faint)}
@@ -118,7 +119,7 @@ ul.cross li::before{content:"✕";border:none;transform:none;color:var(--red);to
 .dot{position:absolute;transform:translate(-50%,-50%);text-align:center}
 .dot i{display:block;width:13px;height:13px;border-radius:50%;background:var(--muted);margin:0 auto 5px;border:2px solid var(--bg)}
 .dot span{font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap}
-.dot.us i{width:19px;height:19px;background:var(--lime);box-shadow:0 0 22px rgba(200,241,105,.75)}
+.dot.us i{width:19px;height:19px;background:var(--lime);box-shadow:0 0 22px rgba(182,243,77,.75)}
 .dot.us span{color:var(--lime);font-family:Archivo,sans-serif;font-weight:800;font-size:14px}
 /* live / stats */
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:22px}
@@ -134,7 +135,7 @@ th{font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.14em;
 td{color:var(--muted)} td:first-child{color:var(--text);font-weight:600}
 tr:last-child td{border-bottom:none}
 .pill{display:inline-block;font-family:"JetBrains Mono",monospace;font-size:11px;border-radius:999px;padding:3px 10px;border:1px solid var(--line2);color:var(--lime)}
-.pill.warn{color:var(--amber);border-color:#4a3a1e}
+.pill.warn{color:var(--amber);border-color:#6b5a2a}
 /* faq */
 details{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin-bottom:12px}
 summary{cursor:pointer;font-family:Archivo,sans-serif;font-weight:700;font-size:16.5px;list-style:none;display:flex;justify-content:space-between;gap:16px}
@@ -142,7 +143,7 @@ summary::after{content:"+";color:var(--lime);font-size:22px;line-height:1}
 details[open ] summary::after{content:"–"}
 details p{color:var(--muted);margin-top:12px;font-size:15px}
 /* cta + footer */
-.cta{background:radial-gradient(700px 340px at 50% 0%,rgba(200,241,105,.16),transparent 65%),var(--surface);border:1px solid var(--line2);border-radius:28px;padding:64px 40px;text-align:center}
+.cta{background:radial-gradient(700px 340px at 50% 0%,rgba(182,243,77,.16),transparent 65%),var(--surface);border:1px solid var(--line2);border-radius:28px;padding:64px 40px;text-align:center}
 .cta h2{font-size:clamp(30px,4.4vw,50px);font-weight:900;margin-bottom:14px}
 .cta p{color:var(--muted);max-width:620px;margin:0 auto 30px}
 footer{border-top:1px solid var(--line);padding:52px 0 40px;background:var(--bg2)}
@@ -159,14 +160,14 @@ footer a:hover{color:var(--lime)}
   .steps,.stats{grid-template-columns:1fr 1fr}
   .vs{grid-template-columns:1fr}.vs-mid{padding:2px}
   .foot-grid{grid-template-columns:1fr 1fr}
-  .nav-links{display:none}.nav-links.open{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:rgba(7,13,9,.97);padding:16px 24px;gap:14px}.menu-btn{display:inline-grid!important}
+  .nav-links{display:none}.nav-links.open{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:rgba(14,52,70,.97);padding:16px 24px;gap:14px}.menu-btn{display:inline-grid!important}
   section{padding:68px 0}
 }
 @media(max-width:560px){.grid3,.tools,.steps,.stats{grid-template-columns:1fr}.hero{padding-top:128px}#scoringCard{grid-template-columns:1fr!important}}
 .menu-btn{display:none;place-items:center;width:42px;height:42px;border:1px solid var(--line2);border-radius:10px;background:transparent;color:var(--text);font-size:20px;cursor:pointer;margin-left:auto}
-.edu-banner{position:relative;z-index:60;background:#2b1055;color:#fff3bf;text-align:center;
+.edu-banner{position:relative;z-index:60;background:#0b2a3a;color:#fff3bf;text-align:center;
   padding:10px 18px;font-size:13.5px;line-height:1.5;border-bottom:2px solid #ffd166}
-.edu-banner strong{color:#ffe066}
+.edu-banner strong{color:#ffd166}
 nav{position:sticky}
 .hero{padding-top:72px}
 </style>
@@ -288,7 +289,7 @@ nav{position:sticky}
   </div>
 </div></section>
 
-<section id="seat" style="background:radial-gradient(900px 460px at 50% -6%,rgba(200,241,105,.1),transparent 62%),var(--bg)"><div class="wrap">
+<section id="seat" style="background:radial-gradient(900px 460px at 50% -6%,rgba(182,243,77,.1),transparent 62%),var(--bg)"><div class="wrap">
   <div class="sec-head reveal">
     <span class="eyebrow">The bandar's seat</span>
     <h2>You've always been the retail. <span class="accent">Now sit in the other chair.</span></h2>
@@ -360,12 +361,12 @@ nav{position:sticky}
   </div>
   <div class="tools">
     <div class="tool reveal">
-      <div class="t-head"><span class="t-ico" style="background:rgba(200,241,105,.12)"><svg viewBox="0 0 24 24" style="stroke:#c8f169"><path d="M3 11v3l4 1 2 5h2l-1.8-5.2L21 18V5L7 9.5 3 11Z"/><path d="M21 9a4 4 0 0 1 0 5"/></svg></span><span class="fee">Fee 300</span></div>
+      <div class="t-head"><span class="t-ico" style="background:rgba(182,243,77,.12)"><svg viewBox="0 0 24 24" style="stroke:#b6f34d"><path d="M3 11v3l4 1 2 5h2l-1.8-5.2L21 18V5L7 9.5 3 11Z"/><path d="M21 9a4 4 0 0 1 0 5"/></svg></span><span class="fee">Fee 300</span></div>
       <h3>KOL Rental</h3><p>Rent a voice. A named personality points at your stock and the queue looks up — strong first bump, weaker every time you reuse the same face.</p>
       <div class="heat">HEAT <b>+80</b> · leaves a sponsorship trail</div>
     </div>
     <div class="tool reveal">
-      <div class="t-head"><span class="t-ico" style="background:rgba(255,196,107,.12)"><svg viewBox="0 0 24 24" style="stroke:#ffc46b"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6L12 16.7 6.6 19.6l1.1-6L3.2 9.4l6.1-.8L12 3Z"/></svg></span><span class="fee">Fee 400</span></div>
+      <div class="t-head"><span class="t-ico" style="background:rgba(255,209,102,.12)"><svg viewBox="0 0 24 24" style="stroke:#ffd166"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6L12 16.7 6.6 19.6l1.1-6L3.2 9.4l6.1-.8L12 3Z"/></svg></span><span class="fee">Fee 400</span></div>
       <h3>Promo Blast</h3><p>Paid reach. A labelled placement on the market screen — broad, blunt, and gone by next round. The queue has seen this ad before.</p>
       <div class="heat">HEAT <b>+110</b> · fatigue builds with repetition</div>
     </div>
@@ -375,17 +376,17 @@ nav{position:sticky}
       <div class="heat">HEAT <b>+160, highest</b> · copies count as one signal</div>
     </div>
     <div class="tool reveal">
-      <div class="t-head"><span class="t-ico" style="background:rgba(160,200,255,.12)"><svg viewBox="0 0 24 24" style="stroke:#a0c8ff"><path d="M4 5h16v11H9l-5 4V5Z"/><path d="M8 9h8M8 12.5h5"/></svg></span><span class="fee">Fee 300</span></div>
+      <div class="t-head"><span class="t-ico" style="background:rgba(61,157,184,.12)"><svg viewBox="0 0 24 24" style="stroke:#3d9db8"><path d="M4 5h16v11H9l-5 4V5Z"/><path d="M8 9h8M8 12.5h5"/></svg></span><span class="fee">Fee 300</span></div>
       <h3>Rumor Wire</h3><p>Plant a story. An insider-flavoured whisper with a delayed onset and committed buyer capacity — and a collapse risk you can read in the momentum.</p>
       <div class="heat">HEAT <b>+100, delayed</b> · two rounds of committed demand</div>
     </div>
     <div class="tool reveal">
-      <div class="t-head"><span class="t-ico" style="background:rgba(190,160,255,.12)"><svg viewBox="0 0 24 24" style="stroke:#bea0ff"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M8 10.5h5M10.5 8v5"/></svg></span><span class="fee">Fee 200</span></div>
+      <div class="t-head"><span class="t-ico" style="background:rgba(127,209,232,.12)"><svg viewBox="0 0 24 24" style="stroke:#7fd1e8"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5M8 10.5h5M10.5 8v5"/></svg></span><span class="fee">Fee 200</span></div>
       <h3>Research Desk</h3><p>Real signal. Paid coverage that compounds quietly — low heat, slow build, and a permanent paper trail with your name near it.</p>
       <div class="heat">HEAT <b>+20, low</b> · compounding, never fully deniable</div>
     </div>
     <div class="tool reveal">
-      <div class="t-head"><span class="t-ico" style="background:rgba(255,150,200,.12)"><svg viewBox="0 0 24 24" style="stroke:#ff96c8"><path d="M4 20V10M9.5 20V4M15 20v-7M20.5 20V7"/></svg></span><span class="fee">Fee 400</span></div>
+      <div class="t-head"><span class="t-ico" style="background:rgba(182,243,77,.12)"><svg viewBox="0 0 24 24" style="stroke:#b6f34d"><path d="M4 20V10M9.5 20V4M15 20v-7M20.5 20V7"/></svg></span><span class="fee">Fee 400</span></div>
       <h3>Market Theatre</h3><p>Stage a frenzy. The expensive one: make the whole room watch your play. Maximum attention, maximum scrutiny — timing is everything.</p>
       <div class="heat">HEAT <b>+130, high</b> · the closer's tool, not the opener's</div>
     </div>
@@ -400,8 +401,8 @@ nav{position:sticky}
     </div>
     <div>
       <span class="eyebrow">Seasons &amp; rewards</span>
-      <h3 style="font-size:24px;margin-top:16px">Ranked seasons, honest slots.</h3>
-      <p style="margin-top:10px">The season frame — leaderboard, ladder, sponsor reward slots — is visible from day one. Current seasons' reward slots are <b style="color:var(--amber)">unfunded · no payout</b>, and the game says so on the season screen rather than dressing up empty slots as prizes. A funded season only opens after escrow is verified, never on an announcement.</p>
+      <h3 style="font-size:24px;margin-top:16px">Ranked seasons, honestly unfunded.</h3>
+      <p style="margin-top:10px">The season frame — leaderboard and ladder — is visible from day one. Current seasons carry no sponsor-funded rewards or payouts: they are <b style="color:var(--amber)">unfunded · no payout</b>, and the game says so on the season screen rather than dressing that up as prizes. A funded season only opens after escrow is verified, never on an announcement.</p>
     </div>
   </div>
 </div></section>
@@ -449,7 +450,7 @@ nav{position:sticky}
   </div>
   <div class="card reveal" id="trust-tests" style="margin-bottom:22px">
       <h3 style="margin-top:0">🔎 Trust &amp; tests — on the record</h3>
-      <p><b style="color:var(--text)">Tape knowledge, by deployment.</b> Pool Ranked Season 13 (<span class="addr">0xe2135a6850dDa422888059d12761428F9495F3ee</span>) drew its tape on-chain by FHE randomness from 8 private real-history candidates (poolRoot <span class="addr">0x8e08517623d81cf32d29c4bdee6cff44fcbeae50ccf013ecb2d3cb6e62b79062</span>, draw tx <span class="addr">0xe8deb9c4ba62801151fe2499beabd49caf5889eb998c56788d477887b8f09870</span>; steward on VPS .237; frontend card live) — fairness draw live in ranked, not just practice. Honest limit: the operator knows the 8 candidates, can infer the pick as closes reveal, and is barred from a seat. S11/S12 are unchanged and use operator-known tapes committed before play. Practice uses an encrypted on-chain draw from eight committed candidates known to the operator. The committed tape cannot be replaced without failing verification — commitment is integrity, not secrecy from the operator.</p>
+      <p><b style="color:var(--text)">Tape knowledge, by deployment.</b> Pool Ranked Season 13 (<span class="addr">0xe2135a6850dDa422888059d12761428F9495F3ee</span>) drew its tape on-chain by FHE randomness from 8 private real-history candidates (poolRoot <span class="addr">0x8e08517623d81cf32d29c4bdee6cff44fcbeae50ccf013ecb2d3cb6e62b79062</span>, draw tx <span class="addr">0xe8deb9c4ba62801151fe2499beabd49caf5889eb998c56788d477887b8f09870</span>) — fairness draw live in ranked, not just practice. Honest limit: the operator knows the 8 candidates, can infer the pick as closes reveal, and is barred from a seat. S11/S12 are unchanged and use operator-known tapes committed before play. Practice uses an encrypted on-chain draw from eight committed candidates known to the operator. The committed tape cannot be replaced without failing verification — commitment is integrity, not secrecy from the operator.</p>
       <p style="margin-top:10px"><b style="color:var(--text)">Steward power.</b> The steward can delay reveals or stall progression; it cannot substitute closes, read encrypted books, or play for rewards. This is FHE-backed confidential gameplay with verifiable tape integrity, operator-known candidate tapes and steward-controlled progression — not “fully decentralized”, “trustless”, or “fair randomness”.</p>
       <p style="margin-top:10px"><b style="color:var(--text)">Tests.</b> The audited source tree reports 55 passing, 13 pending, 0 failing; the public package reports 52 passing, 13 pending, 0 failing, excluding three pool tests not in the public package. The 13 pending are documented skips, none failing: 6 security-spec cases the fixture cannot construct (unregistered-wallet action, double round completion, mirror by non-publisher, mismatched-close reveal, consumed-disclosure reuse, standing for another wallet), 3 season-spec gaps, 2 lifecycle gaps, and 2 scope placeholders (practice in the main ABI — practice shipped as a separate season — and counterfactual front-run replay, designed not built). Contracts + tests: <a href="https://github.com/arrijalu/be-a-whale" target="_blank" rel="noopener" style="color:var(--lime2);border-bottom:1px dashed var(--line2)">github.com/arrijalu/be-a-whale</a></p>
     </div>
@@ -504,7 +505,7 @@ nav{position:sticky}
     <p>Judges should not have to dig for the caveats. Here they are, on the record.</p>
   </div>
   <details class="reveal"><summary>Is any real money involved?</summary>
-    <p>The tape is real historical daily stock closes, scaled to 100 with returns x2 clamped ±4% per round (ticker and period sealed until the mirror, then verifiable), the balance is mock/fictional, the chain is Ethereum Sepolia testnet, and the sponsor reward slots are explicitly unfunded with no payout. Not investment. The Zama Season 5 developer bounty is a separate programme from the game's player rewards.</p></details>
+    <p>The tape is real historical daily stock closes, scaled to 100 with returns x2 clamped ±4% per round (ticker and period sealed until the mirror, then verifiable), the balance is mock/fictional, the chain is Ethereum Sepolia testnet, and there are no sponsor-funded rewards or payouts — rewards are explicitly unfunded. Not investment. The Zama Season 5 developer bounty is a separate programme from the game's player rewards.</p></details>
   <details class="reveal"><summary>Who knows the tape in advance?</summary>
     <p>Honestly: the operator who prepares the season knows more than players, and the commitment alone does not fix that. Pool Ranked Season 13 (0xe2135a6850dDa422888059d12761428F9495F3ee) drew its tape on-chain by FHE randomness from 8 private real-history candidates (poolRoot 0x8e08517623d81cf32d29c4bdee6cff44fcbeae50ccf013ecb2d3cb6e62b79062, draw tx 0xe8deb9c4ba62801151fe2499beabd49caf5889eb998c56788d477887b8f09870), so which tape is live was drawn on-chain rather than picked in the open — the fairness draw is live in ranked play, not just practice. But the operator still knows all 8 candidates, and as closes reveal round by round they can infer which candidate was drawn before players can, so the operator is barred from taking a seat in S13. Ranked Season 11 and liquidation Season 12 are unchanged and predate that draw module: each carries a single tape committed before play, so there the operator knows the tape outright. The committed tape cannot be replaced without failing verification. The steward can delay reveals or stall progression. What the commitment does guarantee in every season is that closes cannot be substituted after play begins, and provenance is disclosed at the mirror for anyone to verify against public records. The steward does not play and cannot earn rewards. A funded season would require an independent steward and audit first.</p></details>
   <details class="reveal"><summary>How long does one action actually take?</summary>
@@ -610,26 +611,26 @@ nav{position:sticky}
     var min=Math.min.apply(null,pts.concat([anchor]))-1.5,max=Math.max.apply(null,pts.concat([anchor]))+1.5;
     var X=function(i){return i/(pts.length-1)*w},Y=function(v){return h-((v-min)/(max-min))*h};
     ctx.clearRect(0,0,w,h);
-    ctx.strokeStyle="rgba(157,184,162,.14)";ctx.lineWidth=1;
+    ctx.strokeStyle="rgba(168,200,212,.14)";ctx.lineWidth=1;
     for(var g=1;g<4;g++){ctx.beginPath();ctx.moveTo(0,h*g/4);ctx.lineTo(w,h*g/4);ctx.stroke()}
-    ctx.setLineDash([5,5]);ctx.strokeStyle="rgba(238,246,234,.4)";
+    ctx.setLineDash([5,5]);ctx.strokeStyle="rgba(238,246,248,.4)";
     ctx.beginPath();ctx.moveTo(0,Y(anchor));ctx.lineTo(w,Y(anchor));ctx.stroke();ctx.setLineDash([]);
-    var up=price>=anchor,col=up?"#c8f169":"#ff7a6b";
+    var up=price>=anchor,col=up?"#b6f34d":"#ff7a6b";
     var grad=ctx.createLinearGradient(0,0,0,h);
-    grad.addColorStop(0,up?"rgba(200,241,105,.30)":"rgba(255,122,107,.30)");
+    grad.addColorStop(0,up?"rgba(182,243,77,.30)":"rgba(255,122,107,.30)");
     grad.addColorStop(1,"rgba(0,0,0,0)");
     ctx.beginPath();pts.forEach(function(p,i){i?ctx.lineTo(X(i),Y(p)):ctx.moveTo(X(i),Y(p))});
     ctx.lineTo(w,h);ctx.lineTo(0,h);ctx.closePath();ctx.fillStyle=grad;ctx.fill();
     ctx.beginPath();pts.forEach(function(p,i){i?ctx.lineTo(X(i),Y(p)):ctx.moveTo(X(i),Y(p))});
     ctx.strokeStyle=col;ctx.lineWidth=2.6;ctx.lineJoin="round";ctx.stroke();
     var hx=X(pts.length-1),hy=Y(price),pulse=5+Math.sin(t*.12)*2;
-    ctx.beginPath();ctx.arc(hx,hy,pulse+5,0,7);ctx.fillStyle=up?"rgba(200,241,105,.22)":"rgba(255,122,107,.22)";ctx.fill();
+    ctx.beginPath();ctx.arc(hx,hy,pulse+5,0,7);ctx.fillStyle=up?"rgba(182,243,77,.22)":"rgba(255,122,107,.22)";ctx.fill();
     ctx.beginPath();ctx.arc(hx,hy,4.5,0,7);ctx.fillStyle=col;ctx.fill();
-    ctx.strokeStyle="#0a120c";ctx.lineWidth=2;ctx.stroke();
+    ctx.strokeStyle="#0e3446";ctx.lineWidth=2;ctx.stroke();
     priceEl.textContent=price.toFixed(1);
     var d=(price-anchor)/anchor*100;
     deltaEl.textContent=(d>=0?"▲ ":"▼ ")+Math.abs(d).toFixed(1)+"% vs last close";
-    deltaEl.style.color=up?"#9fe870":"#ff7a6b";
+    deltaEl.style.color=up?"#cdf77a":"#ff7a6b";
     requestAnimationFrame(frame);
   }
   frame();
