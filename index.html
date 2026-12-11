@@ -199,12 +199,14 @@ nav{position:sticky}
       <span class="chip"><b>60</b> actions / round cap (practical throughput is lower)</span>
       <span class="chip">Start <b>200,000</b> · ranked points = nonnegative profit · ladder = signed result</span>
       <span class="chip">Ethereum <b>Sepolia</b> · Zama FHEVM</span>
+      <span class="chip"><b>S13 pool-ranked live</b> · tape drawn on-chain by FHE randomness from 8 private real-history candidates</span>
     </div>
   <div class="card" style="margin-top:22px" id="judge-quickstart">
       <span class="eyebrow">⚖️ Judge quickstart</span>
       <p style="margin-top:10px"><b style="color:var(--text)">Practice is the default judge route</b> (8 rounds × 30s, no ladder at stake). Live phase + joinability, read from Sepolia before any wallet connection:</p>
       <ul class="tick" style="margin-top:10px">
         <li>Practice: <b style="color:var(--lime2)" data-live-status="practice">checking Sepolia…</b></li>
+        <li>Pool Ranked Season 13: <b style="color:var(--lime2)" data-live-status="pool">checking Sepolia…</b></li>
         <li>Ranked Season 11: <b style="color:var(--lime2)" data-live-status="ranked">checking Sepolia…</b></li>
         <li>Liquidation Season 12: <b style="color:var(--lime2)" data-live-status="liquidation">checking Sepolia…</b></li>
       </ul>
@@ -276,7 +278,7 @@ nav{position:sticky}
     <div class="card reveal">
       <div class="icon"><svg viewBox="0 0 24 24"><circle cx="8" cy="12" r="4.5"/><circle cx="16" cy="12" r="4.5"/><path d="M8 7.5v9M16 7.5v9"/></svg></div>
       <h3>A sealed tape of 9 closes</h3>
-      <p>One thin small-cap's real closing path, committed before the season opens — ticker, dates and future closes hidden. Each round reveals one close <i>after</i> choices lock. You manipulate the crowd; you never control the tape. Practice and next seasons draw the tape by encrypted draw from 8 committed candidate tapes; the live ranked Season 11 and liquidation Season 12 predate that module and carry a single committed tape each (see “Who knows the tape?” below).</p>
+      <p>One thin small-cap's real closing path, committed before the season opens — ticker, dates and future closes hidden. Each round reveals one close <i>after</i> choices lock. You manipulate the crowd; you never control the tape. Pool Ranked Season 13 drew its tape on-chain by FHE randomness from 8 private real-history candidates (poolRoot <span class="addr">0x8e08517623d81cf32d29c4bdee6cff44fcbeae50ccf013ecb2d3cb6e62b79062</span>, draw tx <span class="addr">0xe8deb9c4ba62801151fe2499beabd49caf5889eb998c56788d477887b8f09870</span>) — the fairness draw is live in ranked play, not just practice. Ranked Season 11 and liquidation Season 12 are unchanged, predate that module and carry a single committed tape each (see “Who knows the tape?” below).</p>
     </div>
     <div class="card reveal">
       <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 20V9M10 20V4M16 20v-8M22 20H2"/></svg></div>
@@ -447,21 +449,22 @@ nav{position:sticky}
   </div>
   <div class="card reveal" id="trust-tests" style="margin-bottom:22px">
       <h3 style="margin-top:0">🔎 Trust &amp; tests — on the record</h3>
-      <p><b style="color:var(--text)">Tape knowledge, by deployment.</b> S11/S12 use operator-known tapes committed before play. Practice uses an encrypted on-chain draw from eight committed candidates known to the operator. The source pool contains five historical periods; practice draws among eight committed candidate tapes. The committed tape cannot be replaced without failing verification — commitment is integrity, not secrecy from the operator.</p>
+      <p><b style="color:var(--text)">Tape knowledge, by deployment.</b> Pool Ranked Season 13 (<span class="addr">0xe2135a6850dDa422888059d12761428F9495F3ee</span>) drew its tape on-chain by FHE randomness from 8 private real-history candidates (poolRoot <span class="addr">0x8e08517623d81cf32d29c4bdee6cff44fcbeae50ccf013ecb2d3cb6e62b79062</span>, draw tx <span class="addr">0xe8deb9c4ba62801151fe2499beabd49caf5889eb998c56788d477887b8f09870</span>; steward on VPS .237; frontend card live) — fairness draw live in ranked, not just practice. Honest limit: the operator knows the 8 candidates, can infer the pick as closes reveal, and is barred from a seat. S11/S12 are unchanged and use operator-known tapes committed before play. Practice uses an encrypted on-chain draw from eight committed candidates known to the operator. The committed tape cannot be replaced without failing verification — commitment is integrity, not secrecy from the operator.</p>
       <p style="margin-top:10px"><b style="color:var(--text)">Steward power.</b> The steward can delay reveals or stall progression; it cannot substitute closes, read encrypted books, or play for rewards. This is FHE-backed confidential gameplay with verifiable tape integrity, operator-known candidate tapes and steward-controlled progression — not “fully decentralized”, “trustless”, or “fair randomness”.</p>
       <p style="margin-top:10px"><b style="color:var(--text)">Tests.</b> The audited source tree reports 55 passing, 13 pending, 0 failing; the public package reports 52 passing, 13 pending, 0 failing, excluding three pool tests not in the public package. The 13 pending are documented skips, none failing: 6 security-spec cases the fixture cannot construct (unregistered-wallet action, double round completion, mirror by non-publisher, mismatched-close reveal, consumed-disclosure reuse, standing for another wallet), 3 season-spec gaps, 2 lifecycle gaps, and 2 scope placeholders (practice in the main ABI — practice shipped as a separate season — and counterfactual front-run replay, designed not built). Contracts + tests: <a href="https://github.com/arrijalu/be-a-whale" target="_blank" rel="noopener" style="color:var(--lime2);border-bottom:1px dashed var(--line2)">github.com/arrijalu/be-a-whale</a></p>
     </div>
   <div class="grid2">
     <div class="card reveal">
       <h3 style="margin-top:0">Play the demo</h3>
-      <p>No wallet needed to try it: the demo is a full simulated game in your browser. For the live rooms (ranked Season 11, liquidation Season 12 — 120s rounds, round 5 180s), connect a wallet on Ethereum Sepolia and take your seat. Practice on Sepolia (wallet required), 30s rounds — practice mode is built and playable in the frontend against the on-chain practice season (registry + season 9001, right).</p>
+      <p>No wallet needed to try it: the demo is a full simulated game in your browser. For the live rooms (pool ranked Season 13, ranked Season 11, liquidation Season 12 — 120s rounds, round 5 180s), connect a wallet on Ethereum Sepolia and take your seat. Practice on Sepolia (wallet required), 30s rounds — practice mode is built and playable in the frontend against the on-chain practice season (registry + season 9001, right).</p>
       <p style="margin-top:18px"><a class="btn" href="https://arrijalu.github.io/bandar-demo-gpt/#demo" target="_blank" rel="noopener">Play demo — no wallet →</a> <a class="btn ghost" href="https://arrijalu.github.io/bandar-demo-gpt/#room" target="_blank" rel="noopener">Live rooms →</a></p>
     </div>
     <div class="card reveal">
       <h3 style="margin-top:0">Verify it yourself</h3>
       <p>Live contracts on Ethereum Sepolia (source-verified):</p>
-      <p class="addr" style="margin-top:10px">Ranked Season 11<br><a href="https://sepolia.etherscan.io/address/0xdb343189E7A924298e5F00ed08721b47416A3952" target="_blank" rel="noopener">0xdb343189E7A924298e5F00ed08721b47416A3952</a></p>
-      <p class="addr" style="margin-top:10px">Liquidation Season 12<br><a href="https://sepolia.etherscan.io/address/0xBbD754247295a3bDA8F30b063BDf5bA8553fbd5F" target="_blank" rel="noopener">0xBbD754247295a3bDA8F30b063BDf5bA8553fbd5F</a></p>
+      <p class="addr" style="margin-top:10px">Pool Ranked Season 13 (tape drawn on-chain by FHE randomness from 8 private real-history candidates; operator knows the 8, can infer the pick as closes reveal, barred from a seat)<br><a href="https://sepolia.etherscan.io/address/0xe2135a6850dDa422888059d12761428F9495F3ee" target="_blank" rel="noopener">0xe2135a6850dDa422888059d12761428F9495F3ee</a><br>poolRoot 0x8e08517623d81cf32d29c4bdee6cff44fcbeae50ccf013ecb2d3cb6e62b79062<br>draw tx <a href="https://sepolia.etherscan.io/tx/0xe8deb9c4ba62801151fe2499beabd49caf5889eb998c56788d477887b8f09870" target="_blank" rel="noopener">0xe8deb9c4ba62801151fe2499beabd49caf5889eb998c56788d477887b8f09870</a></p>
+      <p class="addr" style="margin-top:10px">Ranked Season 11 (unchanged)<br><a href="https://sepolia.etherscan.io/address/0xdb343189E7A924298e5F00ed08721b47416A3952" target="_blank" rel="noopener">0xdb343189E7A924298e5F00ed08721b47416A3952</a></p>
+      <p class="addr" style="margin-top:10px">Liquidation Season 12 (unchanged)<br><a href="https://sepolia.etherscan.io/address/0xBbD754247295a3bDA8F30b063BDf5bA8553fbd5F" target="_blank" rel="noopener">0xBbD754247295a3bDA8F30b063BDf5bA8553fbd5F</a></p>
       <p class="addr" style="margin-top:10px">Practice registry (30s rounds)<br><a href="https://sepolia.etherscan.io/address/0xB402815CFB4cFBde80541f03Ad01FE00E879717b" target="_blank" rel="noopener">0xB402815CFB4cFBde80541f03Ad01FE00E879717b</a></p>
       <p class="addr" style="margin-top:10px">Practice season 9001<br><a href="https://sepolia.etherscan.io/address/0x55B90Bcc62f1454fB3dE69D2892138489131A0D9" target="_blank" rel="noopener">0x55B90Bcc62f1454fB3dE69D2892138489131A0D9</a></p>
       <p style="margin-top:14px">Contracts + tests are public: <a href="https://github.com/arrijalu/be-a-whale" target="_blank" rel="noopener" style="color:var(--lime2);border-bottom:1px dashed var(--line2)">https://github.com/arrijalu/be-a-whale</a></p>
@@ -503,11 +506,11 @@ nav{position:sticky}
   <details class="reveal"><summary>Is any real money involved?</summary>
     <p>The tape is real historical daily stock closes, scaled to 100 with returns x2 clamped ±4% per round (ticker and period sealed until the mirror, then verifiable), the balance is mock/fictional, the chain is Ethereum Sepolia testnet, and the sponsor reward slots are explicitly unfunded with no payout. Not investment. The Zama Season 5 developer bounty is a separate programme from the game's player rewards.</p></details>
   <details class="reveal"><summary>Who knows the tape in advance?</summary>
-    <p>Honestly: the operator who prepares the season knows more than players, and the commitment alone does not fix that. Practice and next seasons use an encrypted draw from 8 committed candidate tapes, so which tape is live is drawn on-chain rather than picked in the open — but the operator still knows all 8 candidates, and as closes reveal round by round they can infer which candidate was drawn before players can. The live ranked Season 11 and liquidation Season 12 predate that draw module: each carries a single tape committed before play, so there the operator knows the tape outright. The committed tape cannot be replaced without failing verification. The steward can delay reveals or stall progression. What the commitment does guarantee in every season is that closes cannot be substituted after play begins, and provenance is disclosed at the mirror for anyone to verify against public records. The steward does not play and cannot earn rewards. A funded season would require an independent steward and audit first.</p></details>
+    <p>Honestly: the operator who prepares the season knows more than players, and the commitment alone does not fix that. Pool Ranked Season 13 (0xe2135a6850dDa422888059d12761428F9495F3ee) drew its tape on-chain by FHE randomness from 8 private real-history candidates (poolRoot 0x8e08517623d81cf32d29c4bdee6cff44fcbeae50ccf013ecb2d3cb6e62b79062, draw tx 0xe8deb9c4ba62801151fe2499beabd49caf5889eb998c56788d477887b8f09870), so which tape is live was drawn on-chain rather than picked in the open — the fairness draw is live in ranked play, not just practice. But the operator still knows all 8 candidates, and as closes reveal round by round they can infer which candidate was drawn before players can, so the operator is barred from taking a seat in S13. Ranked Season 11 and liquidation Season 12 are unchanged and predate that draw module: each carries a single tape committed before play, so there the operator knows the tape outright. The committed tape cannot be replaced without failing verification. The steward can delay reveals or stall progression. What the commitment does guarantee in every season is that closes cannot be substituted after play begins, and provenance is disclosed at the mirror for anyone to verify against public records. The steward does not play and cannot earn rewards. A funded season would require an independent steward and audit first.</p></details>
   <details class="reveal"><summary>How long does one action actually take?</summary>
     <p>Measured, not promised. Hiding your move (FHE encrypt + proof) is pre-computed while you decide, Precomputation can remove the foreground encryption wait; a cold 5-move stack measured ~24.5s in Node. End-to-end browser ACT latency is not yet measured; 10–20 seconds is an estimate. Chain confirmation is ~1 Sepolia block: the last 50 blocks averaged 12.96s, so ~6.5s average wait, ~13s worst, plus receipt polling. Derived from warm proof + 1 wallet approval + ~1 block, that suggests ~10–20s, and round close/reveal measured 24.7–25.7s end to end. Measured gas is approximately 15.67 million per action. Testnet ETH pricing is not a production cost estimate; at 1 gwei this is approximately 0.0157 ETH, so this design is testnet / cheap-L2 only at current FHE gas. The 60-actions-per-round cap is a cap, not a pace: a batch-capable wallet needs 10 approvals to use it all in a round, a non-batch wallet 60 sequential sign prompts — a realistic round is a handful of considered ACTs.</p></details>
   <details class="reveal"><summary>What is not built yet?</summary>
-    <p>The counterfactual “bot that would have front-run you” replay is a recorded gap, not a shipped feature. The encrypted tape-pool draw (8 committed candidates) is live for practice/next seasons, not retrofitted into Season 11/12. The security test spec is thinner than the economy and lifecycle specs. HCU depth headroom on the core action is about 5% (4.73M of the 5M cap), which limits adding mechanics to that path. We would rather list these than have you find them.</p></details>
+    <p>The counterfactual “bot that would have front-run you” replay is a recorded gap, not a shipped feature. The encrypted tape-pool draw (8 private real-history candidates) is live in Pool Ranked Season 13 and practice, not retrofitted into the unchanged Season 11/12. The security test spec is thinner than the economy and lifecycle specs. HCU depth headroom on the core action is about 5% (4.73M of the 5M cap), which limits adding mechanics to that path. We would rather list these than have you find them.</p></details>
   <details class="reveal"><summary>Does encryption make players anonymous?</summary>
     <p>No, and we do not claim it does. Wallet addresses, timing and progress are observable; players can voluntarily share their private view. What encryption protects is the content of the book and the moves — the part the game is about.</p></details>
   <details class="reveal"><summary>Is this teaching real manipulation?</summary>
@@ -540,6 +543,7 @@ nav{position:sticky}
       <li><a href="#risks">Honest limits</a></li>
     </ul></div>
     <div><h4>Verify</h4><ul>
+      <li><a href="https://sepolia.etherscan.io/address/0xe2135a6850dDa422888059d12761428F9495F3ee" target="_blank" rel="noopener">Pool Ranked Season 13 contract</a></li>
       <li><a href="https://sepolia.etherscan.io/address/0xdb343189E7A924298e5F00ed08721b47416A3952" target="_blank" rel="noopener">Ranked Season 11 contract</a></li>
       <li><a href="https://sepolia.etherscan.io/address/0xBbD754247295a3bDA8F30b063BDf5bA8553fbd5F" target="_blank" rel="noopener">Liquidation Season 12 contract</a></li>
       <li><a href="https://sepolia.etherscan.io/address/0xB402815CFB4cFBde80541f03Ad01FE00E879717b" target="_blank" rel="noopener">Practice registry</a></li>
@@ -558,7 +562,7 @@ nav{position:sticky}
 // Judge quickstart: live phase/joinability per mode, plain eth_call, no wallet.
 (function(){
   var RPC="https://ethereum-sepolia-rpc.publicnode.com";
-  var targets={ranked:"0xdb343189E7A924298e5F00ed08721b47416A3952",
+  var targets={pool:"0xe2135a6850dDa422888059d12761428F9495F3ee",ranked:"0xdb343189E7A924298e5F00ed08721b47416A3952",
     liquidation:"0xBbD754247295a3bDA8F30b063BDf5bA8553fbd5F",practice:null};
   function call(to,data){return fetch(RPC,{method:"POST",headers:{"Content-Type":"application/json"},
     body:JSON.stringify({jsonrpc:"2.0",id:1,method:"eth_call",params:[{to:to,data:data},"latest"]})})
@@ -573,7 +577,7 @@ nav{position:sticky}
       if(el)el.textContent=label({phase:Number(w[3]),round:Number(w[4]),entrants:Number(w[5])});})
     .catch(function(){var el=document.querySelector('[data-live-status="'+key+'"]');
       if(el)el.textContent="status unavailable — practice/demo still open";});}
-  show("ranked",targets.ranked);show("liquidation",targets.liquidation);
+  show("pool",targets.pool);show("ranked",targets.ranked);show("liquidation",targets.liquidation);
   call("0xB402815CFB4cFBde80541f03Ad01FE00E879717b","0x8484068b")
     .then(function(h){show("practice","0x"+words(h)[0].toString(16).padStart(40,"0"));})
     .catch(function(){show("practice","0x55B90Bcc62f1454fB3dE69D2892138489131A0D9");});
